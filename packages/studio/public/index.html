@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="fa-studio-token" content="__FA_TOKEN__">
+<meta name="referrer" content="no-referrer">
+<title>FA 提示词仓 · Studio</title>
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8M20 4v4h-4M20 12a8 8 0 0 1-13.7 5.6L4 16M4 20v-4h4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 3l7 9-7 9-7-9z"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 7.5L9.6 5.1M12 7.5l2.4-2.4M12 16.5l-2.4 2.4M12 16.5l2.4 2.4M5.2 10.6l-3.1.8M5.2 10.6l-.9-3M18.8 13.4l3.1-.8M18.8 13.4l.9 3M18.8 10.6l3.1.8M18.8 10.6l.9-3M5.2 13.4l-3.1-.8M5.2 13.4l-.9 3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">跳到主内容</a>
+
+<div class="app" id="app" data-mode="overview" data-mobile="list">
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- ============================================================ sidebar -->
+  <aside class="sidebar panel" id="sidebar" aria-label="仓库导航">
+    <header class="brand">
+      <button class="brand-hit" id="brand-btn" type="button" title="回到概览" aria-label="FA 提示词仓 Studio，回到概览">
+        <img class="brand-icon" src="/icon.png" width="36" height="36" alt="">
+        <span class="brand-text">
+          <span class="brand-name serif">FA 提示词仓</span>
+          <span class="brand-sub mono">STUDIO <span class="sep">·</span> <span id="brand-version">v1.0.0</span></span>
+        </span>
+      </button>
+      <button class="icon-btn theme-btn" id="theme-toggle" type="button" aria-label="切换深浅主题" title="切换深浅主题">
+        <svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+    </header>
+    <div class="repo-line mono" id="repo-line" title="">读取仓库中…</div>
+
+    <nav class="side-scroll" aria-label="分类、置顶与同步">
+      <section class="side-group" aria-labelledby="g-cats">
+        <h2 class="group-title" id="g-cats">分类</h2>
+        <ul class="cat-list" id="cat-list"></ul>
+      </section>
+
+      <section class="side-group" aria-labelledby="g-pin">
+        <h2 class="group-title" id="g-pin">置顶</h2>
+        <ul class="pinned-list" id="pinned-list"></ul>
+      </section>
+
+      <section class="side-group" aria-labelledby="g-sync">
+        <div class="group-row">
+          <h2 class="group-title" id="g-sync">同步状态</h2>
+          <button class="link-btn tiny" id="sync-detail-btn" type="button">详情 →</button>
+        </div>
+        <ul class="sync-list" id="sync-list"></ul>
+      </section>
+    </nav>
+
+    <footer class="side-actions">
+      <button class="btn primary block" id="new-btn" type="button">
+        <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>新建提示词
+      </button>
+      <div class="side-actions-row">
+        <button class="btn ghost sm" id="import-btn" type="button">
+          <svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>导入 JSON
+        </button>
+        <button class="btn ghost sm" id="export-btn" type="button">
+          <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>导出 JSON
+        </button>
+      </div>
+    </footer>
+  </aside>
+
+  <!-- ============================================================ list -->
+  <section class="list-col panel" id="list-col" aria-label="提示词列表">
+    <header class="list-head">
+      <div class="list-top">
+        <button class="icon-btn only-narrow" id="menu-btn" type="button" aria-label="打开分类与同步目录" title="目录">
+          <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+        <div class="search-box" role="search">
+          <svg class="ico search-ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="search-input" type="text" inputmode="search" enterkeyhint="search" placeholder="搜索标题、标签或正文…" autocomplete="off" spellcheck="false" aria-label="搜索提示词">
+          <kbd class="kbd" id="search-kbd">Ctrl K</kbd>
+          <button class="search-clear" id="search-clear" type="button" aria-label="清除搜索" title="清除搜索" hidden>
+            <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="list-title-row">
+        <h1 class="list-title serif" id="list-title">全部提示词</h1>
+        <span class="mono list-count" id="list-meta" aria-live="polite"></span>
+        <button class="icon-btn sm" id="refresh-btn" type="button" aria-label="重新读取仓库" title="重新读取仓库">
+          <svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>
+        </button>
+      </div>
+      <div class="scope-bar" id="scope-bar" hidden>
+        <span class="scope-chip" id="scope-chip"></span>
+        <button class="link-btn tiny" id="scope-clear-btn" type="button">清除筛选</button>
+      </div>
+    </header>
+    <div class="issues-banner" id="issues-banner" hidden></div>
+    <ul class="prompt-list" id="prompt-list" aria-label="提示词"></ul>
+    <div class="list-empty" id="list-empty" hidden></div>
+  </section>
+
+  <!-- ============================================================ workspace -->
+  <main class="workspace panel" id="main" aria-label="提示词工作区">
+    <!-- overview -->
+    <section class="overview" id="overview" aria-label="仓库概览">
+      <div class="ov-hero">
+        <div class="ov-kicker mono"><svg class="ico snow" aria-hidden="true"><use href="#i-snow"/></svg>FA PROMPTS <span class="sep">·</span> LOCAL STUDIO</div>
+        <h1 class="ov-title serif">把常用的提示词，<br>收进自己的仓库。</h1>
+        <p class="ov-lead">Markdown 是唯一事实来源。在这里检索、编辑、填写变量；导入导出走同一份 JSON 交换包。文件只保存在本机仓库目录，任何操作都不会自动发送。</p>
+        <div class="ov-actions">
+          <button class="btn primary" id="ov-new-btn" type="button">
+            <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>新建提示词
+          </button>
+          <button class="btn ghost" id="ov-import-btn" type="button">
+            <svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>导入 JSON
+          </button>
+          <button class="link-btn" id="ov-structure-btn" type="button">查看 Markdown 目录结构 →</button>
+        </div>
+      </div>
+
+      <div class="ov-stats" aria-label="仓库统计">
+        <div class="stat"><div class="stat-value serif" id="ov-stat-total">0</div><div class="stat-label">提示词</div></div>
+        <div class="stat"><div class="stat-value serif" id="ov-stat-cats">0</div><div class="stat-label">分类</div></div>
+        <div class="stat"><div class="stat-value serif" id="ov-stat-pinned">0</div><div class="stat-label">置顶</div></div>
+        <div class="stat"><div class="stat-value serif" id="ov-stat-vars">0</div><div class="stat-label">含变量</div></div>
+      </div>
+
+      <div class="ov-grid">
+        <section class="ov-card" aria-labelledby="ov-list-title">
+          <header class="ov-card-head">
+            <h2 class="serif" id="ov-list-title">从这里开始</h2>
+            <span class="mono" id="ov-list-meta"></span>
+          </header>
+          <ul class="ov-list" id="ov-list"></ul>
+        </section>
+        <section class="ov-card" aria-labelledby="ov-facts-title">
+          <header class="ov-card-head">
+            <h2 class="serif" id="ov-facts-title">仓库状态</h2>
+          </header>
+          <dl class="ov-facts" id="ov-facts"></dl>
+        </section>
+      </div>
+    </section>
+
+    <!-- empty library guide -->
+    <section class="empty-guide" id="empty-guide" hidden aria-label="空仓库引导">
+      <div class="empty-card">
+        <img class="empty-icon" src="/icon.png" width="56" height="56" alt="">
+        <h1 class="empty-title serif">仓库还是空的</h1>
+        <p class="empty-text">这个目录里还没有提示词。新建第一条，或导入一份 JSON。每条提示词是一个 Markdown 文件，存放在 <code>分类/短名.md</code>。</p>
+        <div class="empty-actions">
+          <button class="btn primary" id="empty-new-btn" type="button">
+            <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>新建提示词
+          </button>
+          <button class="btn ghost" id="empty-import-btn" type="button">
+            <svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>导入 JSON
+          </button>
+        </div>
+        <button class="link-btn" id="empty-structure-btn" type="button">查看 Markdown 目录结构 →</button>
+      </div>
+    </section>
+
+    <!-- editor -->
+    <section class="editor-view" id="editor-view" hidden aria-label="提示词编辑器">
+      <header class="ws-head">
+        <div class="ws-head-left">
+          <button class="icon-btn only-narrow" id="back-btn" type="button" aria-label="返回列表" title="返回列表">
+            <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>
+          </button>
+          <span class="ws-crumb mono" id="ws-crumb"></span>
+        </div>
+        <div class="ws-head-actions">
+          <span class="save-state" id="save-state" aria-live="polite"><span class="dot" id="save-dot"></span><span id="save-text">已保存</span></span>
+          <button class="btn ghost sm" id="cancel-new-btn" type="button" hidden>取消</button>
+          <button class="btn ghost sm" id="delete-btn" type="button" aria-label="删除这条提示词" title="删除">
+            <svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg><span class="btn-label">删除</span>
+          </button>
+          <button class="btn ghost sm" id="vars-btn" type="button" aria-label="变量渲染与复制" title="变量渲染">
+            <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="btn-label">变量渲染</span>
+          </button>
+          <button class="btn primary sm" id="save-btn" type="button" disabled>保存</button>
+        </div>
+      </header>
+
+      <div class="ws-title-row">
+        <input class="title-input serif" id="title-input" type="text" maxlength="120" placeholder="提示词标题" aria-label="标题" autocomplete="off">
+      </div>
+
+      <div class="new-meta" id="new-meta" hidden>
+        <label class="field-inline">
+          <span class="field-label">分类</span>
+          <input id="new-cat" class="input sm" type="text" list="cat-options" placeholder="例如：写作" autocomplete="off" spellcheck="false" aria-label="分类">
+        </label>
+        <label class="field-inline">
+          <span class="field-label">短名</span>
+          <input id="new-slug" class="input sm mono" type="text" placeholder="例如：polish" autocomplete="off" spellcheck="false" aria-label="短名">
+        </label>
+        <span class="path-preview mono" id="new-path">分类/短名.md</span>
+      </div>
+      <datalist id="cat-options"></datalist>
+
+      <div class="ws-meta-row" id="ws-meta-row">
+        <span class="chip" id="meta-cat"></span>
+        <span class="tag-list" id="meta-tags"></span>
+        <span class="spacer"></span>
+        <span class="mono meta-num" id="meta-counts"></span>
+        <span class="mono meta-rev" id="meta-rev"></span>
+        <button class="link-btn tiny" id="props-btn" type="button">编辑信息</button>
+      </div>
+      <p class="ws-desc" id="ws-desc" hidden></p>
+
+      <div class="banner" id="banner" hidden role="alert"></div>
+
+      <div class="editor-tabs">
+        <div class="seg" role="tablist" aria-label="编辑与预览">
+          <button class="seg-btn" type="button" role="tab" data-pane="edit" aria-selected="false">编辑</button>
+          <button class="seg-btn" type="button" role="tab" data-pane="preview" aria-selected="false">预览</button>
+          <button class="seg-btn" type="button" role="tab" data-pane="split" aria-selected="false">并排</button>
+        </div>
+        <span class="spacer"></span>
+        <span class="mono editor-hint">Ctrl S 保存 <span class="sep">·</span> Tab 缩进</span>
+      </div>
+
+      <div class="editor-body" id="editor-body" data-pane="split">
+        <div class="pane pane-edit">
+          <textarea id="body-input" spellcheck="false" aria-label="提示词正文 Markdown" placeholder="在这里写提示词正文。&#10;用 {{变量}} 留空，{{变量:默认值}} 给默认值。"></textarea>
+        </div>
+        <div class="pane pane-preview">
+          <article class="md-preview" id="preview" aria-label="Markdown 预览"></article>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- ============================================================ dialogs -->
+
+<dialog class="dlg" id="dlg-vars" aria-labelledby="vars-title">
+  <div class="dlg-card dlg-md">
+    <header class="dlg-head">
+      <div class="dlg-head-text">
+        <h2 class="dlg-title serif" id="vars-title">填写变量 <span class="dlg-sub" id="vars-sub"></span></h2>
+        <p class="dlg-meta mono" id="vars-meta"></p>
+      </div>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="关闭">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </header>
+    <div class="dlg-body" id="vars-body"></div>
+    <footer class="dlg-foot">
+      <span class="vstatus" id="vars-status"><span class="dot" id="vars-dot"></span><span id="vars-status-text"></span></span>
+      <div class="spacer"></div>
+      <button class="btn ghost" id="vars-back" type="button" hidden>重新填写</button>
+      <button class="btn ghost" id="vars-cancel" type="button">取消</button>
+      <button class="btn primary" id="vars-submit" type="button" disabled>渲染并复制</button>
+    </footer>
+  </div>
+</dialog>
+
+<dialog class="dlg" id="dlg-props" aria-labelledby="props-title">
+  <form class="dlg-card dlg-sm" id="props-form" method="dialog" novalidate>
+    <header class="dlg-head">
+      <div class="dlg-head-text">
+        <h2 class="dlg-title serif" id="props-title">编辑信息</h2>
+        <p class="dlg-meta mono" id="props-path"></p>
+      </div>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="关闭">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </header>
+    <div class="dlg-body">
+      <label class="field">
+        <span class="field-label">用途描述</span>
+        <input class="input" id="props-desc" type="text" maxlength="160" placeholder="一句话说明什么时候用它" autocomplete="off">
+        <span class="field-hint">显示在列表与检索结果里；留空也可以，但列表会少一条线索。</span>
+      </label>
+      <label class="field">
+        <span class="field-label">标签</span>
+        <input class="input" id="props-tags" type="text" placeholder="用逗号分隔，例如：润色, 常用" autocomplete="off">
+        <span class="field-hint">加上「常用」标签后，检索排序会略微靠前。</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="props-pinned">
+        <span class="check-box" aria-hidden="true"></span>
+        <span class="check-text"><strong>置顶</strong><span>固定在列表顶部与侧栏「置顶」分组。</span></span>
+      </label>
+      <p class="field-note" id="props-note"></p>
+    </div>
+    <footer class="dlg-foot">
+      <span class="vstatus" id="props-status"></span>
+      <div class="spacer"></div>
+      <button class="btn ghost" type="button" data-close-dialog>取消</button>
+      <button class="btn primary" type="submit" id="props-apply">确定</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog class="dlg" id="dlg-delete" aria-labelledby="delete-title">
+  <div class="dlg-card dlg-sm">
+    <header class="dlg-head">
+      <div class="dlg-head-text">
+        <h2 class="dlg-title serif" id="delete-title">删除这条提示词？</h2>
+        <p class="dlg-meta mono" id="delete-path"></p>
+      </div>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="关闭">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </header>
+    <div class="dlg-body">
+      <p class="dlg-lead">文件会从仓库目录中移除，删除后无法在 Studio 内恢复。已经同步到 Claude Code 或 Codex 的文件不会被自动删除。</p>
+    </div>
+    <footer class="dlg-foot">
+      <span class="vstatus" id="delete-status"></span>
+      <div class="spacer"></div>
+      <button class="btn ghost" type="button" data-close-dialog>取消</button>
+      <button class="btn primary" type="button" id="delete-confirm">删除文件</button>
+    </footer>
+  </div>
+</dialog>
+
+<dialog class="dlg" id="dlg-discard" aria-labelledby="discard-title">
+  <div class="dlg-card dlg-sm">
+    <header class="dlg-head">
+      <div class="dlg-head-text">
+        <h2 class="dlg-title serif" id="discard-title">放弃未保存的修改？</h2>
+      </div>
+    </header>
+    <div class="dlg-body">
+      <p class="dlg-lead">「<span id="discard-name"></span>」有尚未保存的修改。继续后，这些修改会丢失，且无法恢复。</p>
+    </div>
+    <footer class="dlg-foot">
+      <span class="vstatus"></span>
+      <div class="spacer"></div>
+      <button class="btn ghost" type="button" id="discard-cancel">继续编辑</button>
+      <button class="btn primary" type="button" id="discard-ok">放弃修改</button>
+    </footer>
+  </div>
+</dialog>
+
+<dialog class="dlg" id="dlg-import" aria-labelledby="import-title">
+  <div class="dlg-card dlg-lg">
+    <header class="dlg-head">
+      <div class="dlg-head-text">
+        <h2 class="dlg-title serif" id="import-title">导入 JSON</h2>
+        <p class="dlg-meta mono">fa-prompts-export <span class="sep">·</span> version 1</p>
+      </div>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="关闭">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </header>
+    <div class="dlg-body" id="import-body"></div>
+    <footer class="dlg-foot">
+      <span class="vstatus" id="import-status"><span class="dot" id="import-dot"></span><span id="import-status-text"></span></span>
+      <div class="spacer"></div>
+      <button class="btn ghost" id="import-close-btn" type="button">关闭</button>
+      <button class="btn primary" id="import-apply-btn" type="button" hidden>确认导入</button>
+    </footer>
+  </div>
+</dialog>
+
+<dialog class="dlg" id="dlg-sync" aria-labelledby="sync-title">
+  <div class="dlg-card dlg-md">
+    <header class="dlg-head">
+      <div class="dlg-head-text">
+        <h2 class="dlg-title serif" id="sync-title">同步状态</h2>
+        <p class="dlg-meta mono">只读 <span class="sep">·</span> 来源 <span id="sync-manifest-name">.fa-sync.json</span></p>
+      </div>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="关闭">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </header>
+    <div class="dlg-body" id="sync-body"></div>
+    <footer class="dlg-foot">
+      <span class="vstatus mono" id="sync-foot-note">Studio 不改写任何客户端文件</span>
+      <div class="spacer"></div>
+      <button class="btn ghost" id="sync-refresh-btn" type="button">
+        <svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>刷新状态
+      </button>
+      <button class="btn primary" type="button" data-close-dialog>关闭</button>
+    </footer>
+  </div>
+</dialog>
+
+<dialog class="dlg" id="dlg-structure" aria-labelledby="structure-title">
+  <div class="dlg-card dlg-md">
+    <header class="dlg-head">
+      <div class="dlg-head-text">
+        <h2 class="dlg-title serif" id="structure-title">Markdown 目录结构</h2>
+        <p class="dlg-meta mono">UTF-8 <span class="sep">·</span> 一层分类 <span class="sep">·</span> 文件即 分类/短名.md</p>
+      </div>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="关闭">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </header>
+    <div class="dlg-body structure-body">
+      <pre class="code-block"><code>仓库根目录/
+├── 写作/
+│   ├── polish.md      → 写作/润色
+│   └── brief.md       → 写作/brief
+└── 开发/
+    └── review.md      → 开发/review</code></pre>
+      <p class="dlg-lead">目录名就是分类，文件名（去掉 <code>.md</code>）就是短名。每个文件以 YAML 前置元数据开头，正文是 Markdown：</p>
+      <pre class="code-block"><code>---
+title: 润色段落
+category: 写作
+slug: polish
+tags: [润色, 常用]
+description: 在保留原意的前提下，让句子更清楚。
+pinned: false
+variables:
+  - name: 语气
+    required: false
+---
+请把下面这段文字润色一遍，语气保持{{语气:自然克制}}。只调整表达，不改变事实与结论。</code></pre>
+      <ul class="structure-list">
+        <li><code>{{变量}}</code>：没有默认值时按必填处理，同名变量只填一次。</li>
+        <li><code>{{变量:默认值}}</code>：选填；留空或使用默认值时按默认值渲染。</li>
+        <li><code>{{DATE}}</code>：默认取今天的 UTC 日期，可在填写时修改。</li>
+      </ul>
+    </div>
+    <footer class="dlg-foot">
+      <span class="vstatus"></span>
+      <div class="spacer"></div>
+      <button class="btn primary" type="button" data-close-dialog>知道了</button>
+    </footer>
+  </div>
+</dialog>
+
+<noscript><div class="noscript">FA 提示词仓 Studio 需要启用 JavaScript 才能运行。</div></noscript>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

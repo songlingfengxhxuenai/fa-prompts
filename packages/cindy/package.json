@@ -1,0 +1,13 @@
+{
+  "name": "@fa-prompts/cindy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FA Prompts · Cindy v3",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node ../../scripts/stage-plugin.mjs"
+  }
+}

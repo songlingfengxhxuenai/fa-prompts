@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 3,
+  "minCindyVersion": "0.1.204",
+  "id": "fa-prompts",
+  "version": "1.0.0",
+  "kind": "chip",
+  "entry": "main.js",
+  "icon": "assets/icon.webp",
+  "locales": {
+    "en": "locales/en.json",
+    "zh-CN": "locales/zh-CN.json"
+  },
+  "name": "FA Prompts",
+  "description": "Find local Markdown prompts by prefix, pinyin initials or keyword, fill variables with defaults, and place the text into an editable draft without sending.",
+  "whenToUse": "When the user wants to reuse a saved prompt from their local FA collection, or explicitly asks to save a specific excerpt to it.",
+  "fs": true,
+  "pick": true,
+  "node": {
+    "entry": "node/worker.cjs",
+    "protocol": "json-rpc-stdio",
+    "lifecycle": "on-demand",
+    "idleTimeoutSeconds": 600
+  },
+  "tools": [
+    {
+      "name": "fa_capture",
+      "description": "Preview a user-selected excerpt without rewriting or reading history. Only a user confirmation creates a new Markdown file in the selected folder. Existing files are kept.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Short descriptive title"
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Single folder name, no slashes"
+          },
+          "slug": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Filename stem without extension, no path separators"
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Only text explicitly selected by the user, exactly as supplied"
+          }
+        },
+        "required": [
+          "title",
+          "category",
+          "slug",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "fa_confirm",
+      "description": "Confirm or cancel one capture preview.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "action"
+        ]
+      }
+    },
+    {
+      "name": "fa_ui",
+      "description": "Manage the selected local prompt folder and the completion prefix from its views.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "op": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "op"
+        ]
+      }
+    },
+    {
+      "name": "fa_complete",
+      "description": "Look up local prompts for composer insertion. Uses the configured prefix, optional category filter, keywords and pinyin initials. Templates with defaults are rendered through Core; prompts still missing required values and oversized bodies are skipped.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "trigger": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query",
+          "trigger"
+        ]
+      }
+    }
+  ],
+  "mcpApps": {
+    "ui": {
+      "resources": [
+        {
+          "uri": "ui://fa-prompts/workspace",
+          "file": "ui/page.html",
+          "csp": {
+            "connectDomains": [],
+            "resourceDomains": []
+          }
+        },
+        {
+          "uri": "ui://fa-prompts/capture",
+          "file": "ui/capture.html",
+          "csp": {
+            "connectDomains": [],
+            "resourceDomains": []
+          }
+        }
+      ],
+      "tools": {
+        "fa_capture": {
+          "resourceUri": "ui://fa-prompts/capture",
+          "visibility": [
+            "model"
+          ]
+        },
+        "fa_confirm": {
+          "visibility": [
+            "app"
+          ]
+        },
+        "fa_ui": {
+          "visibility": [
+            "app"
+          ]
+        },
+        "fa_complete": {
+          "visibility": [
+            "app"
+          ]
+        }
+      }
+    },
+    "host": {
+      "views": [
+        {
+          "id": "drawer",
+          "title": "FA",
+          "resourceUri": "ui://fa-prompts/workspace",
+          "scope": "task"
+        },
+        {
+          "id": "library",
+          "title": "FA",
+          "resourceUri": "ui://fa-prompts/workspace",
+          "scope": "global"
+        }
+      ],
+      "capabilities": [
+        "draft"
+      ],
+      "contributions": [
+        {
+          "id": "quick",
+          "title": "FA",
+          "position": "composer.toolbar",
+          "view": "drawer",
+          "presentation": "popover"
+        },
+        {
+          "id": "shelf",
+          "title": "FA",
+          "position": "sidebar.section",
+          "view": "library"
+        },
+        {
+          "id": "lookup",
+          "title": "FA",
+          "position": "composer.completion",
+          "trigger": "/",
+          "tool": "fa_complete"
+        }
+      ],
+      "commands": [
+        {
+          "id": "open",
+          "title": "FA",
+          "view": "drawer",
+          "shortcut": "Mod+Alt+F"
+        }
+      ],
+      "settings": [
+        {
+          "id": "prefix",
+          "title": "补全前缀",
+          "description": "在输入框键入 / 后跟此前缀触发提示词补全，默认 fa（即 /fa）。仅限 1–16 位字母、数字、- 或 _；无效值会回落到 fa。",
+          "type": "string",
+          "default": "fa",
+          "maxLength": 16
+        }
+      ]
+    }
+  },
+  "readme": {
+    "en": "intro/en.md",
+    "zh-CN": "intro/zh-CN.md"
+  }
+}

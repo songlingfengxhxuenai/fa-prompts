@@ -1,0 +1,20 @@
+{
+  "name": "@fa-prompts/mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FA 提示词仓标准 MCP 服务：stdio/HTTP、参数化 prompts、默认只读 tools 与可选新建（零依赖 ESM）",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": {
+      "import": "./src/index.mjs",
+      "default": "./src/index.mjs"
+    }
+  },
+  "bin": {
+    "fa-mcp": "./src/bin.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

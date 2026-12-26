@@ -1,0 +1,18 @@
+{
+  "name": "@fa-prompts/cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FA 提示词仓命令行：init/doctor/new/copy/render、七目标同步、Web Studio、MCP 配置与仓库管理（零依赖，Node.js 20+）",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "bin": {
+    "fa": "./src/bin.mjs",
+    "fa-prompts": "./src/bin.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

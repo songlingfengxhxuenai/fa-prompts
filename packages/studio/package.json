@@ -1,0 +1,21 @@
+{
+  "name": "@fa-prompts/studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FA 提示词仓 · 雾凇冷银本地 Web Studio：分类树、核心检索、Markdown 编辑预览、变量渲染复制、同步状态与 JSON 导入导出（零依赖）",
+  "main": "./server.mjs",
+  "exports": {
+    ".": "./server.mjs",
+    "./server": "./server.mjs"
+  },
+  "bin": {
+    "fa-studio": "./bin.mjs"
+  },
+  "scripts": {
+    "start": "node bin.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

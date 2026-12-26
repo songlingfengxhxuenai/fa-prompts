@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FA · Preview</title>
+<style>
+:root{color-scheme:light dark;--paper:#f2f6fa;--ink:#1e2c3d;--line:#c9d6e3}
+:root[data-mode=dark]{--paper:#1e2c3d;--ink:#f2f6fa;--line:#6f8aa6}
+body{font:14px/1.6 system-ui;margin:0;padding:16px;color:var(--ink);background:var(--paper);overflow-wrap:anywhere}
+h2{margin:0;font-size:18px}pre{font:inherit;white-space:pre-wrap;max-height:320px;overflow:auto;border:1px solid var(--line);padding:12px;border-radius:12px}
+button{font:inherit;padding:7px 14px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:9px}
+#save{background:var(--ink);color:var(--paper)}button:disabled{opacity:.6}
+</style>
+<section hidden><h2></h2><div id="path"></div><pre tabindex="0"></pre>
+<button id="save" disabled></button> <button id="cancel" disabled></button></section>
+<div role="status">FA …</div>
+<script type="module">
+const el=s=>document.querySelector(s), status=el('[role=status]'), save=el('#save'), cancel=el('#cancel')
+let app,record,zh=false,busy=false,ready=false
+const t=(cn,en)=>zh?cn:en
+function display(){
+ const ctx=app.getHostContext()||{}
+ zh=/^zh/i.test(ctx.locale||'')
+ document.documentElement.dataset.mode=ctx.theme
+ document.documentElement.lang=zh?'zh-CN':'en'
+ if(!record)return
+ el('section').hidden=false
+ el('h2').textContent=record.title
+ el('#path').textContent=record.folder+' / '+record.category+' / '+record.slug+'.md'
+ el('pre').textContent=record.body
+ save.textContent=t('确认新增','Save new prompt')
+ cancel.textContent=t('取消','Cancel')
+ if(!busy){
+  save.disabled=cancel.disabled=!ready
+  status.textContent=t('请核对全文。仅新增，不覆盖。预览十分钟内有效。','Review the full text. Create only, no overwrite. Expires in ten minutes.')
+ }
+}
+async function submit(action){
+ if(busy||!ready||!record)return
+ busy=save.disabled=cancel.disabled=true
+ try{
+  const res=await app.callServerTool({name:'fa_confirm',arguments:{token:record.token,action}})
+  if(res.isError)throw Error(res.content?.[0]?.text)
+  status.textContent=action==='save'?t('已新增提示词','Prompt saved'):t('已取消','Cancelled')
+ }catch(e){status.textContent=e.message+' · '+t('请重新预览','Open a fresh preview')}
+}
+save.onclick=()=>submit('save')
+cancel.onclick=()=>submit('cancel')
+try{
+ const {App}=await import('@modelcontextprotocol/ext-apps')
+ app=new App({name:'FA',version:'1.0.0'},{},{autoResize:true})
+ app.ontoolresult=result=>{record=result._meta?.preview;if(!record){status.textContent=result.content?.[0]?.text||'Preview unavailable';return}display()}
+ app.onhostcontextchanged=display
+ await app.connect()
+ ready=!!app.getHostCapabilities()?.serverTools
+ display()
+}catch(e){status.textContent='Cindy · '+e.message}
+</script></html>

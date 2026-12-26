@@ -1,0 +1,47 @@
+{
+  "name": "fa-prompts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/cli",
+    "packages/mcp",
+    "packages/cindy",
+    "packages/studio"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/stage-plugin.mjs",
+    "check": "node scripts/verify-workspace.mjs",
+    "test": "node scripts/test.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "verify": "npm run build && npm run check && npm test && npm run smoke",
+    "fa": "node packages/cli/src/bin.mjs",
+    "mcp": "node packages/mcp/src/bin.mjs",
+    "public-source": "node scripts/public-source.mjs"
+  },
+  "license": "MIT",
+  "description": "A local Markdown prompt library for coding agents, MCP and the browser.",
+  "bin": {
+    "fa": "packages/cli/src/bin.mjs",
+    "fa-prompts": "packages/cli/src/bin.mjs"
+  },
+  "files": [
+    "packages/cli/src",
+    "packages/cli/package.json",
+    "packages/core/src",
+    "packages/core/package.json",
+    "packages/mcp/src",
+    "packages/mcp/package.json",
+    "packages/studio",
+    "examples/starter",
+    "design/icons",
+    "README.zh-CN.md",
+    "docs",
+    "CONTRIBUTING.md",
+    "packages/cindy/README.md"
+  ]
+}

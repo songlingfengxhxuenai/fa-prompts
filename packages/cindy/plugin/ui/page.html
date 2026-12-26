@@ -1,0 +1,1675 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-scope="global">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FA</title>
+<style>
+:root{
+  --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Mono","Consolas","SFMono-Regular",Menlo,ui-monospace,monospace;
+  --r-sm:8px; --r-md:10px; --r-lg:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F2F6FA; --surface:#F2F6FA; --surface-2:rgba(201,214,227,.25); --surface-3:rgba(201,214,227,.5);
+  --ink:#1E2C3D; --ink-2:rgba(30,44,61,.78); --ink-3:rgba(30,44,61,.66);
+  --line:rgba(30,44,61,.11); --line-2:rgba(30,44,61,.2);
+  --accent-bg:#1E2C3D; --accent-ink:#F2F6FA;
+  --chip-bg:rgba(111,138,166,.16); --chip-ink:#1E2C3D;
+  --pill-on-bg:#1E2C3D; --pill-on-ink:#F2F6FA;
+  --sel:rgba(111,138,166,.2); --sel-bar:#1E2C3D;
+  --mark:rgba(111,138,166,.22);
+  --shadow:0 12px 26px -16px rgba(30,44,61,.4);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1E2C3D; --surface:rgba(111,138,166,.1); --surface-2:rgba(111,138,166,.16); --surface-3:rgba(111,138,166,.22);
+  --ink:#F2F6FA; --ink-2:rgba(201,214,227,.86); --ink-3:rgba(201,214,227,.66);
+  --line:rgba(201,214,227,.13); --line-2:rgba(201,214,227,.24);
+  --accent-bg:#F2F6FA; --accent-ink:#1E2C3D;
+  --chip-bg:rgba(201,214,227,.13); --chip-ink:#C9D6E3;
+  --pill-on-bg:#F2F6FA; --pill-on-ink:#1E2C3D;
+  --sel:rgba(201,214,227,.1); --sel-bar:#F2F6FA;
+  --mark:rgba(201,214,227,.2);
+  --shadow:0 14px 30px -18px rgba(30,44,61,.9);
+}
+body{font:13.5px/1.6 var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+::selection{background:var(--mark)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.app{max-width:660px;margin:0 auto;padding:10px 12px 12px}
+html[data-scope="task"] .app{padding:8px 10px 10px}
+.mono{font-family:var(--mono)}
+.muted{color:var(--ink-3);font-size:12px}
+
+/* boot */
+.boot{display:flex;align-items:center;gap:10px;padding:22px 8px;color:var(--ink-2);font-size:13px;flex-wrap:wrap}
+.boot-t{flex:1;min-width:120px}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.mark{flex:none;width:22px;height:22px;border-radius:6px;background:var(--accent-bg);color:var(--accent-ink);font:700 10.5px/22px var(--mono);text-align:center;letter-spacing:-.02em}
+.brand-t{font-weight:700;font-size:14px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scope-chip{flex:none;font-size:10.5px;line-height:1.5;padding:1px 7px;border-radius:999px;background:var(--chip-bg);color:var(--chip-ink);letter-spacing:.04em;white-space:nowrap}
+.top-a{display:flex;align-items:center;gap:6px;flex:none}
+.ibtn,.tbtn{height:28px;border-radius:8px;border:1px solid var(--line-2);background:transparent;color:var(--ink-2);font-size:12px;padding:0 9px;white-space:nowrap}
+.ibtn{min-width:30px;padding:0 7px;font-family:var(--mono);font-size:11.5px}
+.tbtn{font-weight:600}
+.ibtn:hover,.tbtn:hover:not(:disabled){background:var(--chip-bg);color:var(--ink)}
+.ibtn:disabled,.tbtn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.rootline{display:flex;align-items:baseline;gap:7px;margin-top:6px;font-size:11px;color:var(--ink-3);min-width:0}
+.rl-k{flex:none;font-family:var(--mono);letter-spacing:.08em}
+.rl-v{font-family:var(--mono);font-size:11px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:rtl;text-align:left;min-width:0}
+
+/* notice + boxes */
+.notice,.box{margin:9px 0 0;padding:8px 11px;border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--line);font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+.notice{display:flex;gap:8px;align-items:flex-start}
+.notice::before,.box::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;margin-top:6px;background:var(--ink-2)}
+.notice.err::before,.box.err::before{background:transparent;border:1.5px solid var(--ink-2)}
+.notice.warn::before,.box.warn::before{background:transparent;border:1.5px solid var(--ink-2)}
+.box{margin-top:10px}
+.box::before{float:left;margin-right:8px}
+.box p{margin:4px 0 0;clear:both}
+.box .btns{margin-top:8px;clear:both;display:flex;gap:8px;flex-wrap:wrap}
+.box.err,.notice.err{border-color:var(--line-2);background:var(--surface-2)}
+.bx-t{display:block;min-width:0}
+
+/* search + pills + list */
+.panel{margin-top:8px}
+.searchbar{display:flex;align-items:center;gap:7px;height:38px;padding:0 10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);transition:border-color .15s,background .15s}
+.searchbar:focus-within{border-color:var(--ink-2);background:var(--surface)}
+.sicon{flex:none;color:var(--ink-3);font-size:14px;line-height:1}
+.searchbar input{flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;font-size:13.2px;color:var(--ink);padding:0}
+.searchbar input::placeholder{color:var(--ink-3);opacity:.85}
+.searchbar input::-webkit-search-cancel-button,.searchbar input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.xbtn{flex:none;width:22px;height:22px;border:0;border-radius:6px;background:var(--chip-bg);color:var(--ink-2);font-size:13px;line-height:1;padding:0}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 6px}
+.pill{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;border:0;background:var(--chip-bg);color:var(--ink-2);font-size:12px;white-space:nowrap}
+.pill i{font-style:normal;font-family:var(--mono);font-size:10.5px;opacity:.72}
+.pill.on{background:var(--pill-on-bg);color:var(--pill-on-ink);font-weight:600}
+.pill:hover:not(.on){color:var(--ink)}
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin-top:2px}
+.row{display:flex;align-items:center;gap:8px;width:100%;min-width:0;min-height:34px;padding:7px 10px;border-radius:var(--r-md);color:var(--ink);font-size:13px;cursor:pointer;border:0;background:transparent;text-align:left}
+.row:hover{background:var(--sel)}
+.row.active{background:var(--sel);box-shadow:inset 2.5px 0 0 var(--sel-bar)}
+.row .cat{flex:none;font-size:10.5px;line-height:1.55;padding:1px 7px;border-radius:999px;background:var(--chip-bg);color:var(--chip-ink);letter-spacing:.04em;max-width:7em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .tt{flex:none;max-width:48%;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .ds{flex:1;min-width:0;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .vars{flex:none;font-family:var(--mono);font-size:10.5px;line-height:1.55;padding:0 5px;border-radius:5px;background:var(--chip-bg);color:var(--ink-2)}
+.row .mt{flex:none;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);white-space:nowrap}
+.row .pin{flex:none;font-size:9px;color:var(--chip-ink);opacity:.85}
+.pinbtn{flex:none;width:24px;height:24px;border-radius:7px;border:0;background:transparent;color:var(--ink-3);font-size:10px;line-height:1;padding:0;opacity:.55}
+.pinbtn:hover{background:var(--chip-bg);opacity:1}
+.pinbtn.on{opacity:1;color:var(--chip-ink);background:var(--chip-bg)}
+.listfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:7px;padding:0 2px;font-size:11.2px;color:var(--ink-3);font-family:var(--mono)}
+.kbd{letter-spacing:.02em}
+.nomatch{padding:20px 10px;text-align:center;color:var(--ink-2)}
+.nm-t{font-weight:700;color:var(--ink);margin-bottom:3px}
+.nomatch p{margin:0 0 10px;font-size:12.5px;color:var(--ink-3)}
+
+/* empty guide */
+.empty{padding:24px 12px 20px;text-align:center}
+.emk{width:40px;height:40px;border-radius:11px;margin:0 auto 12px;background:var(--accent-bg);color:var(--accent-ink);font:700 17px/40px var(--mono);letter-spacing:-.02em}
+.empty h3{margin:0 0 5px;font-size:16.5px;font-weight:700}
+.empty p{margin:0 auto 14px;max-width:360px;font-size:12.6px;line-height:1.7;color:var(--ink-2)}
+.ebtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;padding:0 14px;border-radius:var(--r-md);border:1px solid transparent;font-size:12.8px;font-weight:600;white-space:nowrap;background:transparent;color:var(--ink);transition:background .15s,border-color .15s,opacity .15s}
+.btn.sm{height:28px;padding:0 10px;font-size:12px;border-radius:var(--r-sm)}
+.btn.primary{background:var(--accent-bg);color:var(--accent-ink)}
+.btn.primary:hover:not(:disabled){opacity:.9}
+.btn.primary:disabled{background:var(--chip-bg);color:var(--ink-3);border-color:var(--line);opacity:1;cursor:default}
+.btn.ghost{border-color:var(--line-2);color:var(--ink-2)}
+.btn.ghost:hover:not(:disabled){background:var(--chip-bg);color:var(--ink)}
+.btn.ghost:disabled{opacity:.45;cursor:default}
+.btn.danger-ghost{border-color:var(--line-2);color:var(--ink-2);margin-left:auto}
+.btn.danger-ghost:hover:not(:disabled){background:var(--chip-bg);color:var(--ink);border-color:var(--ink-2)}
+.btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* fill view */
+.fill-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.fill-head .btns{gap:6px}
+.fill-meta{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.fill-title{margin:8px 0 3px;font-size:18px;font-weight:700;line-height:1.35;letter-spacing:.01em}
+.fill-desc{margin:0;font-size:12.6px;line-height:1.7;color:var(--ink-2)}
+.sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 0 7px;font-size:11px;letter-spacing:.12em;color:var(--ink-3)}
+.sec-t .sum{font-family:var(--mono);letter-spacing:0;font-size:11px}
+.fld{display:block;margin-bottom:10px}
+.fl{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-bottom:4px}
+.fl-t{font-size:12.6px;font-weight:600;color:var(--ink)}
+.fl-g{font-size:11px;color:var(--ink-3)}
+.fl-g.req::before{content:"* ";color:var(--ink-2)}
+.fl-x{font-family:var(--mono);font-size:10.5px;color:var(--ink-2);background:var(--chip-bg);border-radius:5px;padding:0 6px;line-height:1.6}
+.inp{display:block;width:100%;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);padding:8px 10px;font-size:13.2px;line-height:1.55;color:var(--ink);resize:vertical}
+textarea.inp{min-height:36px;overflow:hidden}
+.inp:focus{outline:none;border-color:var(--ink-2);box-shadow:0 0 0 3px var(--sel)}
+.inp::placeholder{color:var(--ink-3);opacity:.85}
+.fld.miss .inp{border-style:dashed;border-color:var(--ink-3)}
+.fld .fhint{font-size:11px;color:var(--ink-3);margin-top:3px}
+.preview{white-space:pre-wrap;word-break:break-word;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:9px 11px;font:12.6px/1.72 var(--sans);max-height:176px;overflow:auto;margin:0;color:var(--ink)}
+.fill-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+.hint{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2)}
+.hint::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink);flex:none}
+.hint.warn::before{background:transparent;border:1.5px solid var(--ink-2)}
+.fill-note{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:11.5px;color:var(--ink-3)}
+.fill-note::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink-3);flex:none}
+.manual{display:block;width:100%;margin-top:8px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);padding:8px 10px;font:12px/1.6 var(--mono);color:var(--ink);resize:vertical}
+.manual:focus{outline:none;border-color:var(--ink-2);box-shadow:0 0 0 3px var(--sel)}
+
+/* editor */
+.ed-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.ed-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:12.8px;font-weight:600;margin:2px 0 12px;cursor:pointer}
+.chk input{width:15px;height:15px;accent-color:var(--ink)}
+textarea.body{min-height:150px;font-family:var(--mono);font-size:12.4px;line-height:1.65;resize:vertical}
+.vars-preview{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.vchip{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:6px;background:var(--chip-bg);color:var(--ink-2)}
+.vchip i{font-style:normal;font-family:var(--sans);font-size:10.5px;opacity:.75}
+.ed-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* maintenance */
+.maint{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.mactions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sec-h{margin:14px 0 6px;font-size:11px;letter-spacing:.12em;color:var(--ink-3)}
+.catrow{display:flex;gap:7px;align-items:center}
+.catrow .inp{height:32px;padding:0 10px;font-size:12.4px;min-height:0;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;line-height:1.6;padding:2px 8px;border-radius:7px;background:var(--chip-bg);color:var(--ink-2)}
+.chip i{font-style:normal;font-family:var(--mono);font-size:10.5px;opacity:.72}
+.syncrow{font-size:12.4px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.syncnote{font-size:11.2px;color:var(--ink-3);margin-top:4px}
+.issues{display:grid;gap:5px}
+.issue{display:flex;gap:7px;align-items:baseline;font-size:11.8px;line-height:1.6;color:var(--ink-2)}
+.issue .sev{flex:none;font-family:var(--mono);font-size:10px;padding:0 5px;border-radius:5px;background:var(--chip-bg);color:var(--chip-ink);text-transform:uppercase}
+.issue .ip{font-family:var(--mono);font-size:10.8px;color:var(--ink-3)}
+
+/* transfer */
+.tcard{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:10px;background:var(--surface-2)}
+.tc-t{font-size:13px;font-weight:700}
+.tc-p{margin:3px 0 8px;font-size:12.2px;line-height:1.65;color:var(--ink-3)}
+.tc-res{margin:8px 0 0;font-size:12px;color:var(--ink-2)}
+.pv{margin-top:10px;border-top:1px solid var(--line);padding-top:9px}
+.pv-h{font-size:12.4px;font-weight:700;margin-bottom:6px}
+.pv-stats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.pvs{display:inline-flex;align-items:baseline;gap:6px;font-size:11.5px;padding:2px 8px;border-radius:7px;background:var(--chip-bg);color:var(--ink-2)}
+.pvs i{font-style:normal;font-size:11px;color:var(--ink-3)}
+.pvs b{font-family:var(--mono);font-size:12px;color:var(--ink)}
+.pv-l{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:5px 0;font-size:11.5px}
+.pv-k{font-size:11px;color:var(--ink-3);margin-right:2px}
+.pv .btns{margin-top:8px}
+
+/* footer */
+.foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:8px;border-top:1px solid var(--line);font-size:11px;color:var(--ink-3)}
+
+@media (max-width:380px){
+  .app{padding:8px 9px 10px}
+  .row .mt{display:none}
+  .ed-two{grid-template-columns:1fr}
+  .scope-chip{display:none}
+  .row .tt{max-width:42%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app" class="app" data-scope="global">
+  <div id="boot" class="boot" role="status" aria-live="polite"><span class="boot-t">FA</span></div>
+  <div id="ui" hidden>
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">fa</span>
+        <span class="brand-t" id="brandTitle">FA</span>
+        <span class="scope-chip" id="scopeChip"></span>
+      </div>
+      <div class="top-a">
+        <button type="button" class="ibtn" id="btnLang" data-act="lang"></button>
+        <button type="button" class="ibtn" id="btnRefresh" data-act="refresh"></button>
+        <button type="button" class="tbtn" id="btnPick" data-act="pick"></button>
+      </div>
+    </header>
+    <div class="rootline" id="rootLine" hidden><span class="rl-k" id="rootLabel"></span><span class="rl-v" id="rootPath"></span></div>
+    <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+    <main>
+      <section id="guide" class="panel" hidden></section>
+      <section id="browse" class="panel" hidden>
+        <div class="searchbar">
+          <span class="sicon" aria-hidden="true">⌕</span>
+          <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="list">
+          <button type="button" class="xbtn" id="qClear" data-act="clear-q" hidden>×</button>
+        </div>
+        <div class="pills" id="pills" role="tablist"></div>
+        <div class="list" id="list" role="listbox"></div>
+        <div class="listfoot" id="listFoot"></div>
+      </section>
+      <section id="fill" class="panel" hidden></section>
+      <section id="editor" class="panel" hidden></section>
+      <section id="transfer" class="panel" hidden></section>
+      <section id="maint" class="maint" hidden></section>
+    </main>
+    <footer class="foot"><span id="footL"></span><span id="footR"></span></footer>
+  </div>
+</div>
+<script type="module">
+import { App } from '@modelcontextprotocol/ext-apps';
+
+/* ============================================================ helpers */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
+const CALL_TIMEOUT = 30 * 60 * 1000;
+const DRAFT_LIMIT = 128000;
+
+/* ============================================================ i18n */
+const DICT = {
+  zh: {
+    brand: 'FA 提示词仓', langTip: 'Switch to English', refresh: '刷新', pick: '选择仓库', change: '切换', pickTip: '选择一个本地目录作为提示词仓库',
+    scopeTask: '会话弹层', scopeGlobal: '全局侧栏', rootLabel: '仓库',
+    connecting: '正在连接 Cindy…', loading: '正在读取仓库…', connectFail: '无法连接 Cindy，请重新打开。', upgrade: '当前 Cindy 无法打开此视图，请升级后重试。', retry: '重试',
+    searchPh: '搜索标题、标签、正文或拼音首字母…', searchAria: '搜索提示词', clearSearch: '清除搜索',
+    all: '全部', totalN: '共 {total} 条', shownN: '显示 {n} / {total} 条', kbdHint: '↑↓ 选择 · Enter 填入',
+    noMatchTitle: '没有匹配的提示词', noMatchText: '换个关键词，或切回「全部」。', clearFilters: '清除筛选',
+    varsTip: '{n} 个变量', chars: '{n} 字',
+    emptyRootTitle: '还没有选择本地仓库', emptyRootText: '选一个本地目录作为 Markdown 提示词仓库。插件只读写这个目录，不会上传任何内容。', pickFolder: '选择本地仓库',
+    emptyRepoTitle: '仓库还是空的', emptyRepoText: '新建第一条提示词，或导入一份 FA JSON 交换包。', emptyRepoTaskHint: '在侧栏「FA」里新建或导入提示词。',
+    newPrompt: '新建提示词', importJson: '导入 JSON', loadFail: '读取仓库失败', picked: '已切换仓库', cancelledPick: '已取消选择，仓库未变更。',
+    back: '← 返回列表', edit: '编辑', purpose: '用途', previewTitle: '正文预览', fillVars: '填写变量', varsCount: '{n} 个变量',
+    required: '必填', optional: '选填', merged: '出现 {n} 次 · 只填一次', placeholderFor: '填写 {name}', defaultHint: '默认：{value}',
+    noVars: '这条提示词没有变量，可直接复制或放入草稿。', missingHint: '还有 {n} 项必填未填', readyHint: '已填齐，可复制或放入草稿',
+    copyAll: '复制全文', copied: '已复制全文', copyFail: '自动复制不可用，请手动全选复制。', manualCopyTitle: '手动复制',
+    appendDraft: '追加到草稿', replaceDraft: '替换草稿',
+    appended: '已追加到草稿 · 不会自动发送', replaced: '已替换草稿 · 原稿已存入撤销记录 · 不会自动发送',
+    appendFail: '没能写入草稿，草稿保持原样。可复制全文后手动粘贴。',
+    replaceConfirmTitle: '替换整份草稿？', replaceConfirmText: '当前草稿约 {n} 字。替换前已读取最新版本，原稿会保留在撤销记录里，可撤销恢复。',
+    replaceConfirmTextUnknown: '替换前已读取最新版本，原稿会保留在撤销记录里，可撤销恢复。',
+    confirmReplace: '确认替换', cancel: '取消', readingDraft: '正在读取草稿…', replacingDraft: '正在替换草稿…',
+    replaceConflict: '替换未完成：草稿可能已被修改，原稿没有被改动。本次填写仍保留，可复制全文，或重新读取后再替换。',
+    readFail: '读取草稿失败，草稿没有被改动。', rereadReplace: '重新读取并替换', tooLong: '内容超过草稿上限（128000 字符），请复制全文后手动粘贴。',
+    neverSend: '不会自动发送', draftNote: '默认追加到草稿；替换前先读取草稿版本，冲突时不覆盖。', copyOnlyNote: '此视图只能复制：粘贴到输入框后，由你决定是否发送。',
+    footTask: '默认追加到草稿 · 绝不自动发送', footDraftOff: '仅复制 · 绝不自动发送', footGlobal: '本地 Markdown 仓库 · 绝不自动发送', footLocal: '仅本地读写 · 不上传',
+    docMeta: '{cat} · {slug} · {n} 字',
+    categoriesTitle: '分类', newCategoryPh: '新分类名', addCategory: '新建分类', noCats: '还没有分类', categoryAdded: '已新建分类「{name}」', errCatName: '请填写分类名',
+    syncTitle: '同步状态', syncNone: '未知（尚未同步或未配置）', syncNote: '只读 · 同步由 CLI 执行',
+    prefixTitle: '补全前缀', prefixPh: '例如 fa', savePrefix: '保存前缀', prefixSaved: '补全前缀已设为 /{prefix}',
+    prefixHint: '在输入框键入 /{prefix} 触发补全，支持分类、拼音首字母与关键词；改动立即生效。',
+    issuesTitle: '校验提示', issuesNone: '没有校验问题', issueMore: '共 {n} 条',
+    editorNew: '新建提示词', editorEdit: '编辑提示词', close: '收起', fTitle: '标题', fCategory: '分类', fSlug: '短名（文件名）', fSlugHint: '字母、数字、- 或 _；不含路径分隔符',
+    fTags: '标签', fTagsHint: '用逗号分隔', fDesc: '用途', fPinned: '置顶', fBody: '正文（用 {{变量}} 占位）', fVars: '识别到的变量', fVarsNone: '正文里没有 {{变量}} 占位。',
+    saveCreate: '创建提示词', saveEdit: '保存修改', saving: '正在保存…', created: '已创建「{title}」', saved: '已保存「{title}」',
+    deletePrompt: '删除', deleteConfirm: '确认删除「{title}」？将移除 {path}，此操作不可撤销。', confirmDelete: '确认删除', deleted: '已删除「{title}」',
+    reload: '重新载入', gone: '这条提示词已不存在。', errTitle: '请填写标题', errSlug: '请填写短名', errCat: '请填写分类', errBody: '请填写正文',
+    pin: '置顶', unpin: '取消置顶', pinnedOn: '已置顶「{title}」', pinnedOff: '已取消置顶「{title}」',
+    transferTitle: '导入 / 导出', exportTitle: '导出', exportDesc: '导出全部提示词为 FA JSON 交换包（format: fa-prompts-export，version 1）。', exportBtn: '导出 JSON', exportDone: '已生成交换包 · {n} 条提示词',
+    download: '下载 .json', downloadFail: '当前环境不能直接下载，请复制文本。',
+    importTitle: '导入', importDesc: '粘贴 FA JSON 交换包，先预览新增、重复、冲突与错误，再确认导入。', importPh: '在此粘贴 JSON…', previewBtn: '预览导入',
+    previewImportTitle: '导入预览', pvAdd: '新增', pvDup: '重复', pvConflict: '冲突', pvInvalid: '无效',
+    pvSkipNote: '确认导入时冲突与重复默认跳过，已有文件不会被覆盖。', confirmImport: '确认导入（冲突跳过）',
+    importDone: '导入完成：新增 {a} · 跳过 {s} · 覆盖 {o} · 冲突 {c}', importEmpty: '请先粘贴 JSON 交换包。', badJson: '不是有效的 JSON：{msg}', importList: '明细',
+    errDraft: '草稿操作失败', errGeneric: '操作未完成',
+  },
+  en: {
+    brand: 'FA Prompts', langTip: '切换到中文', refresh: 'Refresh', pick: 'Choose folder', change: 'Change', pickTip: 'Pick a local folder as the prompt repository',
+    scopeTask: 'Task popover', scopeGlobal: 'Global sidebar', rootLabel: 'Folder',
+    connecting: 'Connecting to Cindy…', loading: 'Reading folder…', connectFail: 'Could not connect to Cindy. Reopen this view.', upgrade: 'This Cindy version cannot open this view. Please update and try again.', retry: 'Retry',
+    searchPh: 'Search title, tags, text or pinyin initials…', searchAria: 'Search prompts', clearSearch: 'Clear search',
+    all: 'All', totalN: '{total} prompts', shownN: '{n} of {total}', kbdHint: '↑↓ select · Enter fill',
+    noMatchTitle: 'No matching prompts', noMatchText: 'Try another keyword, or switch back to All.', clearFilters: 'Clear filters',
+    varsTip: '{n} variables', chars: '{n} chars',
+    emptyRootTitle: 'No local folder selected yet', emptyRootText: 'Pick a local folder to hold your Markdown prompts. FA only reads and writes this folder and never uploads anything.', pickFolder: 'Choose local folder',
+    emptyRepoTitle: 'This folder is empty', emptyRepoText: 'Create your first prompt, or import a FA JSON bundle.', emptyRepoTaskHint: 'Create or import prompts from the FA sidebar section.',
+    newPrompt: 'New prompt', importJson: 'Import JSON', loadFail: 'Could not read the folder', picked: 'Folder switched', cancelledPick: 'Selection cancelled; the folder is unchanged.',
+    back: '← Back to list', edit: 'Edit', purpose: 'Purpose', previewTitle: 'Preview', fillVars: 'Fill variables', varsCount: '{n} variable(s)',
+    required: 'Required', optional: 'Optional', merged: '{n} uses · fill once', placeholderFor: 'Enter {name}', defaultHint: 'Default: {value}',
+    noVars: 'This prompt has no variables. Copy it or place it into the draft.', missingHint: '{n} required field(s) still empty', readyHint: 'Ready to copy or place in draft',
+    copyAll: 'Copy text', copied: 'Copied', copyFail: 'Automatic copy failed. Select the text below and copy it.', manualCopyTitle: 'Copy manually',
+    appendDraft: 'Append to draft', replaceDraft: 'Replace draft',
+    appended: 'Appended to draft · nothing was sent', replaced: 'Draft replaced · previous draft is in undo history · nothing was sent',
+    appendFail: 'Could not write to the draft. Your draft is unchanged — copy the text and paste it manually.',
+    replaceConfirmTitle: 'Replace the whole draft?', replaceConfirmText: 'The draft has about {n} characters. The latest revision was read first; the old draft stays in undo history.',
+    replaceConfirmTextUnknown: 'The latest revision was read first; the old draft stays in undo history.',
+    confirmReplace: 'Replace', cancel: 'Cancel', readingDraft: 'Reading draft…', replacingDraft: 'Replacing draft…',
+    replaceConflict: 'Replace did not complete: the draft may have changed and was left untouched. Your text is kept — copy it, or read the draft again and retry.',
+    readFail: 'Could not read the draft. The draft was not changed.', rereadReplace: 'Read again & replace', tooLong: 'Text exceeds the draft limit (128,000 characters). Copy it and paste manually.',
+    neverSend: 'Never sends automatically', draftNote: 'Appends to the draft by default; replace reads the revision first and never overwrites on conflict.', copyOnlyNote: 'This view can only copy: paste into the composer and send when you choose.',
+    footTask: 'Appends to draft · never sends automatically', footDraftOff: 'Copy only · never sends automatically', footGlobal: 'Local Markdown folder · never sends automatically', footLocal: 'Local read/write only · nothing uploaded',
+    docMeta: '{cat} · {slug} · {n} chars',
+    categoriesTitle: 'Categories', newCategoryPh: 'New category name', addCategory: 'Add category', noCats: 'No categories yet', categoryAdded: 'Category “{name}” added', errCatName: 'Enter a category name',
+    syncTitle: 'Sync status', syncNone: 'Unknown (not synced or not configured)', syncNote: 'Read-only · run sync from the CLI',
+    prefixTitle: 'Completion prefix', prefixPh: 'e.g. fa', savePrefix: 'Save prefix', prefixSaved: 'Completion prefix set to /{prefix}',
+    prefixHint: 'Type /{prefix} in the composer to complete by category, pinyin initials or keyword. Changes apply right away.',
+    issuesTitle: 'Validation notes', issuesNone: 'No validation issues', issueMore: '{n} in total',
+    editorNew: 'New prompt', editorEdit: 'Edit prompt', close: 'Close', fTitle: 'Title', fCategory: 'Category', fSlug: 'Slug (file name)', fSlugHint: 'Letters, digits, - or _; no path separators',
+    fTags: 'Tags', fTagsHint: 'Comma separated', fDesc: 'Description', fPinned: 'Pin to top', fBody: 'Text (use {{variable}} placeholders)', fVars: 'Detected variables', fVarsNone: 'No {{variable}} placeholders in the text.',
+    saveCreate: 'Create prompt', saveEdit: 'Save changes', saving: 'Saving…', created: 'Created “{title}”', saved: 'Saved “{title}”',
+    deletePrompt: 'Delete', deleteConfirm: 'Delete “{title}”? This removes {path} and cannot be undone.', confirmDelete: 'Delete', deleted: 'Deleted “{title}”',
+    reload: 'Reload', gone: 'This prompt no longer exists.', errTitle: 'Enter a title', errSlug: 'Enter a slug', errCat: 'Enter a category', errBody: 'Enter the text',
+    pin: 'Pin to top', unpin: 'Unpin', pinnedOn: 'Pinned “{title}”', pinnedOff: 'Unpinned “{title}”',
+    transferTitle: 'Import / Export', exportTitle: 'Export', exportDesc: 'Export all prompts as a FA JSON bundle (format: fa-prompts-export, version 1).', exportBtn: 'Export JSON', exportDone: 'Bundle ready · {n} prompts',
+    download: 'Download .json', downloadFail: 'Download is not available here. Copy the text instead.',
+    importTitle: 'Import', importDesc: 'Paste a FA JSON bundle, preview additions, duplicates, conflicts and errors, then confirm.', importPh: 'Paste JSON here…', previewBtn: 'Preview import',
+    previewImportTitle: 'Import preview', pvAdd: 'New', pvDup: 'Duplicates', pvConflict: 'Conflicts', pvInvalid: 'Invalid',
+    pvSkipNote: 'Conflicts and duplicates are skipped by default; existing files are kept.', confirmImport: 'Import (skip conflicts)',
+    importDone: 'Import finished: {a} new · {s} skipped · {o} overwritten · {c} conflicts', importEmpty: 'Paste a bundle first.', badJson: 'Not valid JSON: {msg}', importList: 'Details',
+    errDraft: 'Draft operation failed', errGeneric: 'Operation did not complete',
+  },
+};
+
+/* ============================================================ state */
+const S = {
+  boot: 'connecting', bootError: '',
+  lang: 'zh', langManual: false, theme: 'light', scope: 'global', hasDraft: false, prefix: 'fa',
+  root: null, docs: [], categories: [], issues: [], sync: null, loaded: false, loadError: '', loading: false,
+  q: '', cat: 'all', active: 0, view: 'browse',
+  notice: null, fill: null, editor: null, transfer: null,
+};
+let app = null;
+let lifetime = new AbortController();
+
+function t(key, vars) {
+  let s = (DICT[S.lang] && DICT[S.lang][key]) ?? DICT.zh[key] ?? key;
+  if (vars) for (const k of Object.keys(vars)) s = s.split('{' + k + '}').join(String(vars[k]));
+  return s;
+}
+
+/* ============================================================ pure template logic (mirrors Core) */
+const PLACEHOLDER_RE = /\{\{([^{}]*)\}\}/g;
+
+// Split "名称:默认值" the same way Core does: the first colon separates the name from its inline default.
+function splitPlaceholder(raw) {
+  const text = String(raw ?? '');
+  const colon = text.indexOf(':');
+  return colon < 0 ? { name: text.trim(), inline: undefined } : { name: text.slice(0, colon).trim(), inline: text.slice(colon + 1).trim() };
+}
+
+function inlineDefaults(body) {
+  const map = new Map();
+  for (const m of String(body ?? '').matchAll(PLACEHOLDER_RE)) {
+    const { name, inline } = splitPlaceholder(m[1]);
+    if (name && inline !== undefined && !map.has(name)) map.set(name, inline);
+  }
+  return map;
+}
+
+function placeholderNames(body) {
+  const seen = new Set();
+  const out = [];
+  for (const m of String(body ?? '').matchAll(PLACEHOLDER_RE)) {
+    const { name } = splitPlaceholder(m[1]);
+    if (name === '' || seen.has(name)) continue;
+    seen.add(name);
+    out.push(name);
+  }
+  return out;
+}
+
+function utcDate() {
+  try { return new Date().toISOString().slice(0, 10); } catch { return ''; }
+}
+
+// Default precedence matches Core: first inline default, then YAML defaultValue, then built-in DATE (UTC).
+// A variable with a default is never required.
+function collectVariables(doc) {
+  const body = typeof doc?.body === 'string' ? doc.body : '';
+  const specs = Array.isArray(doc?.frontmatter?.variables) ? doc.frontmatter.variables : [];
+  const byName = new Map();
+  for (const s of specs) {
+    if (s && typeof s.name === 'string') {
+      const n = s.name.trim();
+      if (n && !byName.has(n)) byName.set(n, s);
+    }
+  }
+  const inline = inlineDefaults(body);
+  const occurrences = new Map();
+  for (const m of body.matchAll(PLACEHOLDER_RE)) {
+    const { name } = splitPlaceholder(m[1]);
+    if (name) occurrences.set(name, (occurrences.get(name) || 0) + 1);
+  }
+  return placeholderNames(body).map((name) => {
+    const spec = byName.get(name) || {};
+    const label = typeof spec.label === 'string' && spec.label.trim() ? spec.label.trim() : name;
+    const yamlDefault = typeof spec.defaultValue === 'string' ? spec.defaultValue : undefined;
+    const hasDefault = inline.has(name) || yamlDefault !== undefined || name === 'DATE';
+    const defaultValue = inline.has(name) ? inline.get(name) : yamlDefault !== undefined ? yamlDefault : (name === 'DATE' ? utcDate() : '');
+    return {
+      name, label,
+      description: typeof spec.description === 'string' ? spec.description : '',
+      required: hasDefault ? false : spec.required !== false,
+      hasDefault,
+      defaultValue,
+      occurrences: occurrences.get(name) || 1,
+    };
+  });
+}
+
+function missingVariables(vars, values) {
+  return vars.filter((v) => v.required && String(values[v.name] ?? '').trim() === '');
+}
+
+function renderTemplate(body, vars, values, keepMissing) {
+  const src = String(body ?? '');
+  const byName = new Map(vars.map((v) => [v.name, v]));
+  return src.replace(PLACEHOLDER_RE, (full, rawName) => {
+    const { name } = splitPlaceholder(rawName);
+    if (name === '' || !byName.has(name)) return full;
+    const v = byName.get(name);
+    const raw = values[name];
+    const has = raw !== undefined && raw !== null;
+    if (keepMissing && v.required && (!has || String(raw).trim() === '')) return full;
+    if (!has) return v.defaultValue || '';
+    return String(raw);
+  });
+}
+
+// Pinyin initials mirror Core so the local filter also accepts "zb" for 周报.
+const PINYIN_COLLATOR = (() => { try { return new Intl.Collator('zh-Hans-u-co-pinyin'); } catch { return null; } })();
+const INITIALS_TABLE = Array.from('阿八擦搭蛾发噶哈击喀垃妈拿哦趴七然撒塌挖昔压匝');
+const INITIAL_LETTERS = 'abcdefghjklmnopqrstwxyz';
+function initials(text) {
+  const chars = Array.from(String(text ?? '').toLowerCase());
+  if (!PINYIN_COLLATOR) return chars.join('');
+  return chars.map((ch) => {
+    if (!/\p{Script=Han}/u.test(ch)) return ch;
+    let i = INITIALS_TABLE.length - 1;
+    while (i > 0 && PINYIN_COLLATOR.compare(ch, INITIALS_TABLE[i]) < 0) i -= 1;
+    return INITIAL_LETTERS[i];
+  }).join('');
+}
+
+function filterDocs(docs, query, category) {
+  const terms = String(query || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return docs.filter((d) => {
+    const fm = d.frontmatter || {};
+    const cat = d.ref?.category ?? fm.category ?? '';
+    if (category !== 'all' && cat !== category) return false;
+    if (!terms.length) return true;
+    const tags = Array.isArray(fm.tags) ? fm.tags : [];
+    const hay = [fm.title, fm.slug, cat, tags.join(' '), fm.description, d.body].map((x) => String(x ?? '').toLowerCase()).join('\n');
+    const codes = [fm.title, fm.slug, cat, ...tags].map(initials).join(' ');
+    return terms.every((term) => hay.includes(term) || codes.includes(term));
+  });
+}
+
+function docKey(d) {
+  const fm = d.frontmatter || {};
+  return (d.ref?.category ?? fm.category ?? '') + '/' + (d.ref?.slug ?? fm.slug ?? '');
+}
+
+function docTextLength(node) {
+  if (!node || typeof node !== 'object') return 0;
+  let n = typeof node.text === 'string' ? node.text.length : 0;
+  if (Array.isArray(node.content)) for (const c of node.content) n += docTextLength(c);
+  return n;
+}
+
+function localizeError(text) {
+  const raw = String(text ?? '').trim();
+  if (!raw || !raw.includes(' / ')) return raw;
+  const parts = raw.split(' / ');
+  const hasCjk = (s) => /[\u3400-\u9fff]/.test(s);
+  const zh = parts.find(hasCjk);
+  const en = parts.find((p) => !hasCjk(p));
+  if (S.lang === 'zh' && zh) return zh;
+  if (S.lang !== 'zh' && en) return en;
+  return raw;
+}
+
+function buildVariableSpecs(body, existingSpecs) {
+  const names = placeholderNames(body);
+  const inline = inlineDefaults(body);
+  const by = new Map();
+  for (const s of existingSpecs || []) {
+    if (s && typeof s.name === 'string') {
+      const n = s.name.trim();
+      if (n && !by.has(n)) by.set(n, s);
+    }
+  }
+  return names.map((name) => {
+    const old = by.get(name);
+    const spec = { name };
+    if (old) {
+      if (typeof old.label === 'string') spec.label = old.label;
+      if (typeof old.description === 'string') spec.description = old.description;
+      if (typeof old.required === 'boolean') spec.required = old.required;
+      if (typeof old.defaultValue === 'string') spec.defaultValue = old.defaultValue;
+    }
+    const hasDefault = inline.has(name) || typeof spec.defaultValue === 'string' || name === 'DATE';
+    if (hasDefault) spec.required = false;
+    else if (!old) spec.required = true;
+    return spec;
+  });
+}
+
+function normalizePrefix(value) {
+  const raw = typeof value === 'string' ? value.trim().replace(/^\/+/, '').toLowerCase() : '';
+  return /^[a-z0-9_-]{1,16}$/.test(raw) ? raw : 'fa';
+}
+
+function normalizeState(raw) {
+  const r = raw && typeof raw === 'object' ? raw : {};
+  return {
+    root: typeof r.root === 'string' && r.root ? r.root : null,
+    documents: Array.isArray(r.documents) ? r.documents.filter((d) => d && d.frontmatter && d.ref) : [],
+    categories: Array.isArray(r.categories) ? r.categories.filter((c) => typeof c === 'string' && c) : [],
+    issues: Array.isArray(r.issues) ? r.issues : [],
+    sync: typeof r.sync === 'string' && r.sync ? r.sync : null,
+    prefix: normalizePrefix(r.prefix),
+  };
+}
+
+/* ============================================================ server tool calls */
+function errText(res) {
+  if (!res || !Array.isArray(res.content)) return '';
+  const block = res.content.find((x) => x && x.type === 'text' && typeof x.text === 'string');
+  return block ? block.text : '';
+}
+
+async function callTool(name, args) {
+  if (!app) throw new Error(t('connectFail'));
+  const res = await app.callServerTool({ name, arguments: args }, {
+    timeout: CALL_TIMEOUT, maxTotalTimeout: CALL_TIMEOUT, signal: lifetime.signal,
+  });
+  return res || {};
+}
+
+async function faUi(args) {
+  const res = await callTool('fa_ui', args);
+  if (res.isError) throw new Error(localizeError(errText(res)) || t('errGeneric'));
+  return res.structuredContent || {};
+}
+
+async function draftWrite(args) {
+  const res = await callTool('cindy.ui.draft', args);
+  if (res.isError) throw new Error(localizeError(errText(res)) || t('errDraft'));
+  return res.structuredContent || {};
+}
+
+async function readDraft() {
+  let revision = '';
+  let offset = 0;
+  let raw = '';
+  for (let i = 0; i < 256; i += 1) {
+    const args = { mode: 'read', offset };
+    if (revision) args.revision = revision;
+    const res = await callTool('cindy.ui.draft', args);
+    if (res.isError) throw new Error(localizeError(errText(res)) || t('errDraft'));
+    const sc = res.structuredContent || {};
+    if (typeof sc.revision === 'string' && sc.revision) revision = sc.revision;
+    if (typeof sc.chunk === 'string') raw += sc.chunk;
+    if (sc.nextOffset === null || sc.nextOffset === undefined) break;
+    offset = sc.nextOffset;
+  }
+  let doc = null;
+  try { doc = JSON.parse(raw); } catch { doc = null; }
+  return { revision, length: doc ? docTextLength(doc) : null };
+}
+
+/* ============================================================ context */
+function applyContext(ctx) {
+  const c = (ctx && ctx.cindy) || {};
+  const sid = c.source && c.source.sessionId;
+  const params = new URLSearchParams(location.search);
+  const forcedScope = params.get('scope');
+  S.scope = forcedScope === 'task' || forcedScope === 'global' ? forcedScope : (sid ? 'task' : 'global');
+  const caps = Array.isArray(c.capabilities) ? c.capabilities : [];
+  S.hasDraft = S.scope === 'task' && caps.includes('draft');
+  if (!S.langManual) {
+    const loc = params.get('lang') || ctx.locale || navigator.language || 'zh';
+    S.lang = /^zh/i.test(String(loc)) ? 'zh' : 'en';
+  }
+  if (ctx.theme === 'dark' || ctx.theme === 'light') S.theme = ctx.theme;
+  else if (window.matchMedia) S.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function onHostContext() {
+  if (!app) return;
+  const prevScope = S.scope;
+  applyContext(app.getHostContext() || {});
+  if (prevScope !== S.scope) {
+    S.view = 'browse'; S.fill = null; S.editor = null; S.transfer = null;
+  }
+  if (S.boot === 'ready') renderAll();
+}
+
+/* ============================================================ state loading */
+function applyState(raw, opts = {}) {
+  const st = normalizeState(raw);
+  S.root = st.root; S.docs = st.documents; S.categories = st.categories; S.issues = st.issues; S.sync = st.sync;
+  S.prefix = st.prefix;
+  S.loaded = true; S.loadError = '';
+  const cats = allCategories();
+  if (S.cat !== 'all' && !cats.includes(S.cat)) S.cat = 'all';
+  S.q = ''; S.active = 0;
+  const q = $('#q'); if (q) q.value = '';
+  if (S.view === 'fill') { S.view = 'browse'; S.fill = null; }
+  if (S.view === 'editor') { S.view = 'browse'; S.editor = null; }
+  if (opts.resetPanels) { S.view = 'browse'; S.fill = null; S.editor = null; S.transfer = null; }
+}
+
+function looksCancelled(msg) { return /cancel|取消|abort|dismiss/i.test(String(msg || '')); }
+
+async function reload(op = 'refresh', opts = {}) {
+  if (S.busyLoad) return;
+  S.busyLoad = true; S.notice = null;
+  if (S.boot === 'ready') renderAll();
+  try {
+    const raw = await faUi({ op });
+    applyState(raw, { resetPanels: op === 'pick' });
+    if (op === 'pick') S.notice = { kind: 'ok', text: t('picked') };
+  } catch (e) {
+    const msg = String(e && e.message ? e.message : e);
+    if (op === 'pick') S.notice = { kind: 'info', text: looksCancelled(msg) ? t('cancelledPick') : msg };
+    else S.notice = { kind: 'err', text: msg || t('loadFail') };
+  } finally {
+    S.busyLoad = false;
+    if (S.boot === 'ready') renderAll();
+  }
+  return opts;
+}
+
+async function reloadSilent() {
+  try {
+    const raw = await faUi({ op: 'list' });
+    applyState(raw);
+  } catch (e) {
+    S.notice = { kind: 'err', text: String(e && e.message ? e.message : e) };
+  }
+}
+
+/* ============================================================ boot */
+function renderBoot() {
+  const b = $('#boot');
+  const ui = $('#ui');
+  if (S.boot === 'ready') { b.hidden = true; ui.hidden = false; return; }
+  b.hidden = false; ui.hidden = true;
+  const msg = S.boot === 'connecting' ? t('connecting') : S.boot === 'loading' ? t('loading') : S.boot === 'upgrade' ? t('upgrade') : t('connectFail');
+  b.innerHTML = '<span class="boot-t">' + esc(msg) + '</span>' + (S.boot === 'fail' ? '<button type="button" class="btn ghost sm" data-act="retry-boot">' + esc(t('retry')) + '</button>' : '');
+}
+
+async function connectAndLoad() {
+  S.boot = 'connecting'; S.bootError = ''; renderBoot();
+  try {
+    if (app) { try { if (typeof app.close === 'function') await app.close(); } catch { /* ignore */ } }
+    lifetime = new AbortController();
+    let mod;
+    try { mod = await import('@modelcontextprotocol/ext-apps'); } catch { S.boot = 'upgrade'; renderBoot(); return; }
+    const AppCtor = mod && mod.App;
+    if (typeof AppCtor !== 'function') { S.boot = 'upgrade'; renderBoot(); return; }
+    app = new AppCtor({ name: 'FA Prompts', version: '1.0.0' }, {}, { autoResize: true });
+    app.onhostcontextchanged = onHostContext;
+    app.onteardown = async () => { lifetime.abort(); return {}; };
+    applyContext(app.getHostContext() || {});
+    await app.connect(undefined, { timeout: 10000, maxTotalTimeout: 10000 });
+    applyContext(app.getHostContext() || {});
+    const caps = (typeof app.getHostCapabilities === 'function' && app.getHostCapabilities()) || {};
+    if (!caps.serverTools) { S.boot = 'upgrade'; renderBoot(); return; }
+    S.boot = 'loading'; renderBoot();
+    try {
+      const raw = await faUi({ op: 'list' });
+      applyState(raw);
+    } catch (e) {
+      S.loaded = false;
+      S.loadError = String(e && e.message ? e.message : e) || t('loadFail');
+    }
+    S.boot = 'ready';
+    renderAll();
+    if (S.scope === 'task') { const q = $('#q'); if (q) q.focus(); }
+  } catch (e) {
+    S.boot = 'fail'; S.bootError = String(e && e.message ? e.message : e);
+    renderBoot();
+  }
+}
+
+/* ============================================================ rendering */
+function allCategories() {
+  const out = [];
+  for (const c of S.categories) if (c && !out.includes(c)) out.push(c);
+  for (const d of S.docs) {
+    const c = d.ref?.category ?? d.frontmatter?.category;
+    if (c && !out.includes(c)) out.push(c);
+  }
+  return out;
+}
+
+function categoryCounts() {
+  const counts = {};
+  for (const d of S.docs) {
+    const c = d.ref?.category ?? d.frontmatter?.category ?? '';
+    counts[c] = (counts[c] || 0) + 1;
+  }
+  return counts;
+}
+
+function visibleDocs() { return filterDocs(S.docs, S.q, S.cat); }
+
+function renderHeader() {
+  $('#brandTitle').textContent = t('brand');
+  const lb = $('#btnLang');
+  lb.textContent = S.lang === 'zh' ? 'EN' : '中文';
+  lb.title = t('langTip'); lb.setAttribute('aria-label', t('langTip'));
+  const rb = $('#btnRefresh');
+  rb.textContent = '↻'; rb.title = t('refresh'); rb.setAttribute('aria-label', t('refresh'));
+  rb.disabled = !S.root || !!S.busyLoad;
+  const pb = $('#btnPick');
+  pb.textContent = S.root ? t('change') : t('pick');
+  pb.title = t('pickTip'); pb.disabled = !!S.busyLoad;
+  const chip = $('#scopeChip');
+  chip.textContent = S.scope === 'task' ? t('scopeTask') : t('scopeGlobal');
+}
+
+function renderRootLine() {
+  const line = $('#rootLine');
+  line.hidden = !S.root;
+  if (S.root) {
+    $('#rootLabel').textContent = t('rootLabel');
+    const p = $('#rootPath');
+    p.textContent = S.root;
+    p.title = S.root;
+  }
+}
+
+function renderNotice() {
+  const n = $('#notice');
+  if (!S.notice) { n.hidden = true; n.textContent = ''; n.className = 'notice'; return; }
+  n.hidden = false;
+  n.className = 'notice ' + (S.notice.kind || 'info');
+  n.textContent = S.notice.text;
+}
+
+function renderPills() {
+  const cats = allCategories();
+  const counts = categoryCounts();
+  const items = [['all', t('all'), S.docs.length]].concat(cats.map((c) => [c, c, counts[c] || 0]));
+  $('#pills').innerHTML = items.map(([val, label, n]) =>
+    '<button type="button" class="pill' + (S.cat === val ? ' on' : '') + '" role="tab" aria-selected="' + (S.cat === val) + '" data-act="pill" data-cat="' + esc(val) + '">' + esc(label) + '<i>' + n + '</i></button>'
+  ).join('');
+}
+
+function rowHtml(d, i) {
+  const fm = d.frontmatter || {};
+  const cat = d.ref?.category ?? fm.category ?? '';
+  const slug = d.ref?.slug ?? fm.slug ?? '';
+  const title = fm.title || slug;
+  const desc = fm.description || '';
+  const nVars = placeholderNames(d.body || '').length;
+  const chars = typeof d.body === 'string' ? d.body.length : 0;
+  const pinned = !!fm.pinned;
+  const active = i === S.active;
+  let pinHtml = '';
+  if (S.scope === 'global') {
+    pinHtml = '<button type="button" class="pinbtn' + (pinned ? ' on' : '') + '" data-act="pin" data-key="' + esc(docKey(d)) + '" aria-pressed="' + pinned + '" aria-label="' + esc(pinned ? t('unpin') : t('pin')) + '" title="' + esc(pinned ? t('unpin') : t('pin')) + '">◆</button>';
+  } else if (pinned) {
+    pinHtml = '<span class="pin" aria-hidden="true">◆</span>';
+  }
+  return '<div class="row' + (active ? ' active' : '') + '" role="option" aria-selected="' + active + '" data-act="open" data-key="' + esc(docKey(d)) + '" tabindex="0">'
+    + pinHtml
+    + '<span class="cat">' + esc(cat) + '</span>'
+    + '<span class="tt">' + esc(title) + '</span>'
+    + '<span class="ds">' + esc(desc || slug) + '</span>'
+    + (nVars ? '<span class="vars" title="' + esc(t('varsTip', { n: nVars })) + '">{{' + nVars + '}}</span>' : '')
+    + '<span class="mt">' + esc(t('chars', { n: chars })) + '</span>'
+    + '</div>';
+}
+
+function renderList() {
+  const docs = visibleDocs();
+  if (S.active >= docs.length) S.active = Math.max(0, docs.length - 1);
+  const list = $('#list');
+  if (!docs.length) {
+    list.innerHTML = '<div class="nomatch"><div class="nm-t">' + esc(t('noMatchTitle')) + '</div><p>' + esc(t('noMatchText')) + '</p>'
+      + '<button type="button" class="btn ghost sm" data-act="clear-filters">' + esc(t('clearFilters')) + '</button></div>';
+  } else {
+    list.innerHTML = docs.map(rowHtml).join('');
+  }
+  const filtered = S.q.trim() !== '' || S.cat !== 'all';
+  const footL = filtered ? t('shownN', { n: docs.length, total: S.docs.length }) : t('totalN', { total: S.docs.length });
+  $('#listFoot').innerHTML = '<span>' + esc(footL) + '</span>' + (S.scope === 'task' && docs.length ? '<span class="kbd">' + esc(t('kbdHint')) + '</span>' : '');
+  const qc = $('#qClear'); if (qc) qc.hidden = !S.q;
+}
+
+function renderBrowse() {
+  const q = $('#q');
+  q.placeholder = t('searchPh');
+  q.setAttribute('aria-label', t('searchAria'));
+  if (q.value !== S.q) q.value = S.q;
+  const qc = $('#qClear');
+  qc.setAttribute('aria-label', t('clearSearch'));
+  qc.hidden = !S.q;
+  renderPills();
+  renderList();
+}
+
+function renderGuide(kind) {
+  const el = $('#guide');
+  if (kind === 'error') {
+    el.innerHTML = '<div class="empty"><div class="emk" aria-hidden="true">fa</div><h3>' + esc(t('loadFail')) + '</h3><p>' + esc(S.loadError || '') + '</p>'
+      + '<div class="ebtns"><button type="button" class="btn primary" data-act="refresh">' + esc(t('retry')) + '</button><button type="button" class="btn ghost" data-act="pick">' + esc(t('pick')) + '</button></div></div>';
+    return;
+  }
+  if (kind === 'no-root') {
+    el.innerHTML = '<div class="empty"><div class="emk" aria-hidden="true">fa</div><h3>' + esc(t('emptyRootTitle')) + '</h3><p>' + esc(t('emptyRootText')) + '</p>'
+      + '<div class="ebtns"><button type="button" class="btn primary" data-act="pick">' + esc(t('pickFolder')) + '</button></div></div>';
+    return;
+  }
+  const btns = S.scope === 'global'
+    ? '<button type="button" class="btn primary" data-act="new">＋ ' + esc(t('newPrompt')) + '</button><button type="button" class="btn ghost" data-act="transfer">' + esc(t('importJson')) + '</button>'
+    : '<button type="button" class="btn ghost" data-act="refresh">' + esc(t('refresh')) + '</button>';
+  const p = S.scope === 'global' ? t('emptyRepoText') : t('emptyRepoTaskHint');
+  el.innerHTML = '<div class="empty"><div class="emk" aria-hidden="true">fa</div><h3>' + esc(t('emptyRepoTitle')) + '</h3><p>' + esc(p) + '</p>'
+    + '<div class="ebtns">' + btns + '</div></div>';
+}
+
+/* ---------------- fill view ---------------- */
+function currentFillText() {
+  const f = S.fill;
+  if (!f) return '';
+  const body = typeof f.doc.body === 'string' ? f.doc.body : '';
+  return renderTemplate(body, f.vars, f.values, true);
+}
+
+function openFill(doc) {
+  const vars = collectVariables(doc);
+  const values = {};
+  for (const v of vars) values[v.name] = v.defaultValue || '';
+  S.fill = { doc, vars, values, stage: 'form', snap: null, busy: false, msg: null, manual: false, manualText: '' };
+  S.view = 'fill'; S.notice = null;
+  renderAll();
+  const first = $('#fill textarea.inp');
+  if (first) first.focus();
+}
+
+function backToBrowse() {
+  S.view = 'browse'; S.fill = null;
+  renderAll();
+  const q = $('#q'); if (q && S.scope === 'task') q.focus();
+}
+
+function fillMsgHtml(f) {
+  let extra = '';
+  if (f.stage === 'reading') extra += '<div class="box info" role="status"><span class="bx-t">' + esc(t('readingDraft')) + '</span></div>';
+  else if (f.stage === 'replacing') extra += '<div class="box info" role="status"><span class="bx-t">' + esc(t('replacingDraft')) + '</span></div>';
+  else if (f.stage === 'confirmReplace' && f.snap) {
+    const n = f.snap.length;
+    const txt = n == null ? t('replaceConfirmTextUnknown') : t('replaceConfirmText', { n });
+    extra += '<div class="box warn" role="alert"><span class="bx-t">' + esc(t('replaceConfirmTitle')) + '</span><p>' + esc(txt) + '</p>'
+      + '<div class="btns"><button type="button" class="btn ghost sm" data-act="cancel-replace">' + esc(t('cancel')) + '</button>'
+      + '<button type="button" class="btn primary sm" data-act="confirm-replace">' + esc(t('confirmReplace')) + '</button></div></div>';
+  }
+  if (f.msg) {
+    const btns = [];
+    if (f.msg.replaceRetry) btns.push('<button type="button" class="btn ghost sm" data-act="replace">' + esc(t('rereadReplace')) + '</button>');
+    if (f.msg.copy) btns.push('<button type="button" class="btn primary sm" data-act="copy">' + esc(t('copyAll')) + '</button>');
+    extra += '<div class="box ' + esc(f.msg.kind || 'info') + '" id="fillMsg" role="' + (f.msg.kind === 'err' ? 'alert' : 'status') + '"><span class="bx-t">' + esc(f.msg.text) + '</span>'
+      + (btns.length ? '<div class="btns">' + btns.join('') + '</div>' : '') + '</div>';
+  }
+  if (f.manual) {
+    extra += '<div class="box info"><span class="bx-t">' + esc(t('manualCopyTitle')) + '</span><p>' + esc(t('copyFail')) + '</p>'
+      + '<textarea class="manual" id="manualText" readonly rows="5">' + esc(f.manualText) + '</textarea></div>';
+  }
+  return extra;
+}
+
+function renderFill() {
+  const f = S.fill;
+  if (!f) return;
+  const el = $('#fill');
+  const doc = f.doc;
+  const fm = doc.frontmatter || {};
+  const cat = doc.ref?.category ?? fm.category ?? '';
+  const slug = doc.ref?.slug ?? fm.slug ?? '';
+  const body = typeof doc.body === 'string' ? doc.body : '';
+  const missing = missingVariables(f.vars, f.values);
+  const preview = renderTemplate(body, f.vars, f.values, true);
+  const draft = S.hasDraft;
+  const busy = !!f.busy;
+  const lock = busy || missing.length > 0;
+  const fields = f.vars.map((v) => {
+    const miss = v.required && String(f.values[v.name] ?? '').trim() === '';
+    const hint = v.description || (v.hasDefault && v.defaultValue ? t('defaultHint', { value: v.defaultValue }) : '');
+    return '<label class="fld' + (miss ? ' miss' : '') + '" data-var="' + esc(v.name) + '">'
+      + '<span class="fl"><span class="fl-t">' + esc(v.label) + '</span>'
+      + '<span class="fl-g ' + (v.required ? 'req' : 'opt') + '">' + esc(v.required ? t('required') : t('optional')) + '</span>'
+      + (v.occurrences > 1 ? '<span class="fl-x">' + esc(t('merged', { n: v.occurrences })) + '</span>' : '')
+      + '</span>'
+      + '<textarea class="inp" rows="1" data-var="' + esc(v.name) + '" placeholder="' + esc(t('placeholderFor', { name: v.label })) + '" spellcheck="false" aria-label="' + esc(v.label) + '">' + esc(f.values[v.name] ?? '') + '</textarea>'
+      + (hint ? '<div class="fhint">' + esc(hint) + '</div>' : '')
+      + '</label>';
+  }).join('');
+  const varBlock = f.vars.length
+    ? '<div class="sec-t"><span>' + esc(t('fillVars')) + '</span><span class="sum">' + esc(t('varsCount', { n: f.vars.length })) + '</span></div><form id="varForm" novalidate>' + fields + '</form>'
+    : '<p class="fill-desc" style="margin-top:12px">' + esc(t('noVars')) + '</p>';
+  const btns = draft
+    ? '<button type="button" class="btn ghost" data-act="copy">' + esc(t('copyAll')) + '</button>'
+      + '<button type="button" class="btn ghost" data-act="replace"' + (lock ? ' disabled' : '') + '>' + esc(t('replaceDraft')) + '</button>'
+      + '<button type="button" class="btn primary" data-act="append"' + (lock ? ' disabled' : '') + '>' + esc(t('appendDraft')) + '</button>'
+    : '<button type="button" class="btn primary" data-act="copy">' + esc(t('copyAll')) + '</button>';
+  const hint = missing.length ? t('missingHint', { n: missing.length }) : (f.vars.length ? t('readyHint') : t('noVars'));
+  const editBtn = S.scope === 'global'
+    ? '<button type="button" class="btn ghost sm" data-act="edit" data-key="' + esc(docKey(doc)) + '">' + esc(t('edit')) + '</button>'
+    : '';
+  el.innerHTML = '<div class="fill-head"><button type="button" class="btn ghost sm" data-act="back">' + esc(t('back')) + '</button>'
+    + '<span class="btns"><span class="fill-meta">' + esc(t('docMeta', { cat, slug, n: body.length })) + '</span>' + editBtn + '</span></div>'
+    + '<h2 class="fill-title">' + (fm.pinned ? '<span class="pin" aria-hidden="true" style="font-size:11px;margin-right:4px">◆</span>' : '') + esc(fm.title || slug) + '</h2>'
+    + (fm.description ? '<p class="fill-desc">' + esc(fm.description) + '</p>' : '')
+    + varBlock
+    + '<div class="sec-t"><span>' + esc(t('previewTitle')) + '</span><span class="sum" id="fillLen">' + esc(t('chars', { n: preview.length })) + '</span></div>'
+    + '<pre class="preview" id="fillPreview" tabindex="0">' + esc(preview) + '</pre>'
+    + '<div class="fill-actions"><div class="hint ' + (missing.length ? 'warn' : 'ok') + '" id="fillHint">' + esc(hint) + '</div><div class="btns">' + btns + '</div></div>'
+    + '<div class="fill-note">' + esc(draft ? t('draftNote') : t('copyOnlyNote')) + '</div>'
+    + '<div id="fillExtra">' + fillMsgHtml(f) + '</div>';
+  if (f.manual) {
+    const ta = $('#manualText');
+    if (ta) { ta.focus(); if (typeof ta.select === 'function') ta.select(); }
+  }
+}
+
+function updateFillDerived() {
+  const f = S.fill;
+  if (!f) return;
+  const body = typeof f.doc.body === 'string' ? f.doc.body : '';
+  const missing = missingVariables(f.vars, f.values);
+  const preview = renderTemplate(body, f.vars, f.values, true);
+  const pv = $('#fillPreview'); if (pv) pv.textContent = preview;
+  const len = $('#fillLen'); if (len) len.textContent = t('chars', { n: preview.length });
+  const hint = $('#fillHint');
+  if (hint) {
+    hint.textContent = missing.length ? t('missingHint', { n: missing.length }) : (f.vars.length ? t('readyHint') : t('noVars'));
+    hint.className = 'hint ' + (missing.length ? 'warn' : 'ok');
+  }
+  for (const el of $$('#fill .fld')) {
+    const name = el.getAttribute('data-var');
+    const v = f.vars.find((x) => x.name === name);
+    if (v) el.classList.toggle('miss', v.required && String(f.values[name] ?? '').trim() === '');
+  }
+  const lock = !!f.busy || missing.length > 0;
+  for (const act of ['append', 'replace']) {
+    const b = $('#fill [data-act="' + act + '"]');
+    if (b) b.disabled = lock;
+  }
+}
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch { /* fall through to legacy path */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    const ok = typeof document.execCommand === 'function' && document.execCommand('copy');
+    ta.remove();
+    return !!ok;
+  } catch { return false; }
+}
+
+function shortErr(e) {
+  const m = String(e && e.message ? e.message : e || '').trim();
+  return m ? ' · ' + (m.length > 140 ? m.slice(0, 140) + '…' : m) : '';
+}
+
+async function actCopy() {
+  const f = S.fill; if (!f) return;
+  const text = currentFillText();
+  const ok = await copyText(text);
+  if (ok) {
+    f.manual = false; f.msg = { kind: 'ok', text: t('copied') };
+  } else {
+    f.manual = true; f.manualText = text; f.msg = null;
+  }
+  renderFill();
+}
+
+function ensureFillReady() {
+  const f = S.fill; if (!f) return false;
+  const missing = missingVariables(f.vars, f.values);
+  if (!missing.length) return true;
+  const first = $$('#fill .fld').find((el) => el.classList.contains('miss'));
+  const ta = first ? first.querySelector('textarea') : null;
+  if (ta) ta.focus();
+  return false;
+}
+
+async function actAppend() {
+  const f = S.fill; if (!f || f.busy) return;
+  const text = currentFillText();
+  if (!ensureFillReady()) return;
+  if (!S.hasDraft) { await actCopy(); return; }
+  if (text.length > DRAFT_LIMIT) {
+    f.msg = { kind: 'err', text: t('tooLong'), copy: true }; f.manual = true; f.manualText = text;
+    renderFill(); return;
+  }
+  f.busy = true; f.msg = null; f.manual = false; renderFill();
+  try {
+    await draftWrite({ mode: 'append', text });
+    f.msg = { kind: 'ok', text: t('appended') };
+  } catch (e) {
+    f.msg = { kind: 'err', text: t('appendFail') + shortErr(e), copy: true };
+    f.manual = true; f.manualText = text;
+  } finally {
+    f.busy = false; renderFill();
+  }
+}
+
+async function actReplace() {
+  const f = S.fill; if (!f || f.busy || f.stage !== 'form') return;
+  const text = currentFillText();
+  if (!ensureFillReady()) return;
+  if (!S.hasDraft) return;
+  if (text.length > DRAFT_LIMIT) {
+    f.msg = { kind: 'err', text: t('tooLong'), copy: true }; f.manual = true; f.manualText = text;
+    renderFill(); return;
+  }
+  f.busy = true; f.msg = null; f.stage = 'reading'; f.snap = null; renderFill();
+  try {
+    const snap = await readDraft();
+    if (!snap.revision) throw new Error(t('errDraft'));
+    f.snap = snap; f.stage = 'confirmReplace';
+  } catch (e) {
+    f.stage = 'form'; f.snap = null;
+    f.msg = { kind: 'err', text: t('readFail') + shortErr(e), copy: true, replaceRetry: true };
+    f.manual = true; f.manualText = text;
+  } finally {
+    f.busy = false; renderFill();
+  }
+}
+
+async function actConfirmReplace() {
+  const f = S.fill; if (!f || f.busy || !f.snap) return;
+  const text = currentFillText();
+  f.busy = true; f.stage = 'replacing'; f.msg = null; renderFill();
+  try {
+    await draftWrite({ mode: 'replace', text, revision: f.snap.revision });
+    f.snap = null; f.stage = 'form'; f.manual = false;
+    f.msg = { kind: 'ok', text: t('replaced') };
+  } catch (e) {
+    f.snap = null; f.stage = 'form';
+    f.msg = { kind: 'err', text: t('replaceConflict') + shortErr(e), replaceRetry: true, copy: true };
+    f.manual = true; f.manualText = text;
+  } finally {
+    f.busy = false; renderFill();
+  }
+}
+
+/* ---------------- editor view ---------------- */
+function relPath(ref) { return (ref?.category || '') + '/' + (ref?.slug || '') + '.md'; }
+
+function openEditor(mode, doc) {
+  if (mode === 'edit' && doc) {
+    const fm = doc.frontmatter || {};
+    S.editor = {
+      mode: 'edit',
+      ref: { category: doc.ref.category, slug: doc.ref.slug },
+      revision: doc.revision || '',
+      values: {
+        title: fm.title || '', category: fm.category || doc.ref.category || '', slug: fm.slug || doc.ref.slug || '',
+        tags: Array.isArray(fm.tags) ? fm.tags.join(', ') : '', description: fm.description || '',
+        pinned: !!fm.pinned, body: typeof doc.body === 'string' ? doc.body : '',
+      },
+      specs: Array.isArray(fm.variables) ? fm.variables : [],
+      busy: false, error: '', confirmDelete: false,
+    };
+  } else {
+    const cat = S.cat !== 'all' ? S.cat : (allCategories()[0] || '');
+    S.editor = {
+      mode: 'create', ref: null, revision: '',
+      values: { title: '', category: cat, slug: '', tags: '', description: '', pinned: false, body: '' },
+      specs: [], busy: false, error: '', confirmDelete: false,
+    };
+  }
+  S.view = 'editor'; S.notice = null;
+  renderAll();
+  const ti = $('#edTitle'); if (ti) ti.focus();
+}
+
+function edVarsHtml(body, specs) {
+  const vars = collectVariables({ body, frontmatter: { variables: specs || [] } });
+  if (!vars.length) return '<span class="muted">' + esc(t('fVarsNone')) + '</span>';
+  return vars.map((v) => {
+    const title = v.hasDefault && v.defaultValue ? ' title="' + esc(t('defaultHint', { value: v.defaultValue })) + '"' : '';
+    return '<span class="vchip"' + title + '>' + esc(v.name) + '<i>' + esc(v.required ? t('required') : t('optional')) + '</i></span>';
+  }).join('');
+}
+
+function readEditorDom() {
+  const val = (id) => { const el = document.getElementById(id); return el ? el.value : ''; };
+  const chk = document.getElementById('edPinned');
+  return {
+    title: val('edTitle'), category: val('edCategory'), slug: val('edSlug'), tags: val('edTags'),
+    description: val('edDesc'), pinned: !!(chk && chk.checked), body: val('edBody'),
+  };
+}
+
+function renderEditor() {
+  const ed = S.editor;
+  if (!ed) return;
+  const el = $('#editor');
+  const v = ed.values;
+  const cats = allCategories();
+  const edit = ed.mode === 'edit';
+  el.innerHTML = '<div class="ed-head"><h2 class="fill-title" style="margin:0">' + esc(t(edit ? 'editorEdit' : 'editorNew')) + '</h2>'
+    + '<button type="button" class="btn ghost sm" data-act="cancel-edit">' + esc(t('close')) + '</button></div>'
+    + (ed.error ? '<div class="box err" role="alert"><span class="bx-t">' + esc(ed.error) + '</span>'
+      + (edit ? '<div class="btns"><button type="button" class="btn ghost sm" data-act="reload-editor">' + esc(t('reload')) + '</button></div>' : '') + '</div>' : '')
+    + '<form id="edForm" novalidate style="margin-top:8px">'
+    + '<label class="fld"><span class="fl"><span class="fl-t">' + esc(t('fTitle')) + '</span><span class="fl-g req">' + esc(t('required')) + '</span></span>'
+    + '<input id="edTitle" class="inp" type="text" maxlength="160" value="' + esc(v.title) + '"></label>'
+    + '<div class="ed-two">'
+    + '<label class="fld"><span class="fl"><span class="fl-t">' + esc(t('fCategory')) + '</span><span class="fl-g req">' + esc(t('required')) + '</span></span>'
+    + '<input id="edCategory" class="inp" type="text" list="catOptions" value="' + esc(v.category) + '"' + (edit ? ' readonly' : '') + '></label>'
+    + '<label class="fld"><span class="fl"><span class="fl-t">' + esc(t('fSlug')) + '</span><span class="fl-g req">' + esc(t('required')) + '</span></span>'
+    + '<input id="edSlug" class="inp" type="text" value="' + esc(v.slug) + '"' + (edit ? ' readonly' : '') + '></label>'
+    + '</div>'
+    + '<datalist id="catOptions">' + cats.map((c) => '<option value="' + esc(c) + '"></option>').join('') + '</datalist>'
+    + '<div class="fhint" style="font-size:11px;color:var(--ink-3);margin:-4px 0 10px">' + esc(t('fSlugHint')) + '</div>'
+    + '<label class="fld"><span class="fl"><span class="fl-t">' + esc(t('fTags')) + '</span><span class="fl-g">' + esc(t('fTagsHint')) + '</span></span>'
+    + '<input id="edTags" class="inp" type="text" value="' + esc(v.tags) + '"></label>'
+    + '<label class="fld"><span class="fl"><span class="fl-t">' + esc(t('fDesc')) + '</span></span>'
+    + '<input id="edDesc" class="inp" type="text" value="' + esc(v.description) + '"></label>'
+    + '<label class="chk"><input id="edPinned" type="checkbox"' + (v.pinned ? ' checked' : '') + '><span>' + esc(t('fPinned')) + '</span></label>'
+    + '<label class="fld"><span class="fl"><span class="fl-t">' + esc(t('fBody')) + '</span><span class="fl-g req">' + esc(t('required')) + '</span></span>'
+    + '<textarea id="edBody" class="inp body" rows="8" spellcheck="false">' + esc(v.body) + '</textarea></label>'
+    + '<div class="sec-h">' + esc(t('fVars')) + '</div>'
+    + '<div class="vars-preview" id="edVars">' + edVarsHtml(v.body, ed.specs) + '</div>'
+    + '<div class="ed-actions">'
+    + '<button type="submit" class="btn primary"' + (ed.busy ? ' disabled' : '') + '>' + esc(ed.busy ? t('saving') : t(edit ? 'saveEdit' : 'saveCreate')) + '</button>'
+    + '<button type="button" class="btn ghost" data-act="cancel-edit">' + esc(t('cancel')) + '</button>'
+    + (edit ? '<button type="button" class="btn danger-ghost" data-act="delete"' + (ed.busy ? ' disabled' : '') + '>' + esc(t('deletePrompt')) + '</button>' : '')
+    + '</div>'
+    + (ed.confirmDelete ? '<div class="box warn" role="alert"><span class="bx-t">' + esc(t('deleteConfirm', { title: ed.values.title || ed.ref.slug, path: relPath(ed.ref) })) + '</span>'
+      + '<div class="btns"><button type="button" class="btn ghost sm" data-act="cancel-delete">' + esc(t('cancel')) + '</button>'
+      + '<button type="button" class="btn primary sm" data-act="confirm-delete">' + esc(t('confirmDelete')) + '</button></div></div>' : '')
+    + '</form>';
+}
+
+function editorError(msg, focusId) {
+  const ed = S.editor; if (!ed) return;
+  ed.busy = false; ed.error = msg;
+  renderEditor();
+  if (focusId) { const el = document.getElementById(focusId); if (el) el.focus(); }
+}
+
+async function saveEditor() {
+  const ed = S.editor; if (!ed || ed.busy) return;
+  const v = readEditorDom();
+  ed.values = v; ed.error = '';
+  const title = v.title.trim(), category = v.category.trim(), slug = v.slug.trim(), body = v.body;
+  if (!title) return editorError(t('errTitle'), 'edTitle');
+  if (!category) return editorError(t('errCat'), 'edCategory');
+  if (!slug) return editorError(t('errSlug'), 'edSlug');
+  if (!body.trim()) return editorError(t('errBody'), 'edBody');
+  const fm = {
+    title, slug, category,
+    tags: v.tags.split(/[,，]/).map((s) => s.trim()).filter(Boolean),
+    description: v.description.trim(),
+    pinned: !!v.pinned,
+    variables: buildVariableSpecs(body, ed.specs),
+  };
+  const document_ = { ref: { category, slug }, frontmatter: fm, body };
+  const args = { op: 'save', expectedRoot: S.root, document: document_ };
+  if (ed.mode === 'edit') args.revision = ed.revision;
+  const wasEdit = ed.mode === 'edit';
+  ed.busy = true; ed.confirmDelete = false; renderEditor();
+  try {
+    await faUi(args);
+    S.editor = null; S.view = 'browse';
+    S.notice = { kind: 'ok', text: t(wasEdit ? 'saved' : 'created', { title }) };
+    await reloadSilent();
+    renderAll();
+  } catch (e) {
+    ed.busy = false; ed.error = String(e && e.message ? e.message : e);
+    renderEditor();
+  }
+}
+
+async function deleteEditor() {
+  const ed = S.editor; if (!ed || ed.busy || ed.mode !== 'edit') return;
+  const title = ed.values.title || ed.ref.slug;
+  ed.busy = true; ed.error = ''; renderEditor();
+  try {
+    await faUi({ op: 'remove', expectedRoot: S.root, ref: ed.ref, revision: ed.revision });
+    S.editor = null; S.view = 'browse';
+    S.notice = { kind: 'ok', text: t('deleted', { title }) };
+    await reloadSilent();
+    renderAll();
+  } catch (e) {
+    ed.busy = false; ed.confirmDelete = false; ed.error = String(e && e.message ? e.message : e);
+    renderEditor();
+  }
+}
+
+async function reloadEditor() {
+  const ed = S.editor; if (!ed || ed.mode !== 'edit') return;
+  const ref = ed.ref;
+  try {
+    const raw = await faUi({ op: 'list' });
+    applyState(raw);
+    const doc = S.docs.find((d) => d.ref.category === ref.category && d.ref.slug === ref.slug);
+    if (doc) openEditor('edit', doc);
+    else { S.editor = null; S.view = 'browse'; S.notice = { kind: 'info', text: t('gone') }; renderAll(); }
+  } catch (e) {
+    ed.error = String(e && e.message ? e.message : e); renderEditor();
+  }
+}
+
+async function togglePin(key) {
+  const doc = S.docs.find((d) => docKey(d) === key);
+  if (!doc) return;
+  const fm = doc.frontmatter || {};
+  const next = {
+    title: fm.title, slug: fm.slug, category: fm.category,
+    tags: Array.isArray(fm.tags) ? fm.tags.slice() : [],
+    description: fm.description || '', pinned: !fm.pinned,
+    variables: Array.isArray(fm.variables) ? fm.variables : [],
+  };
+  try {
+    await faUi({ op: 'save', expectedRoot: S.root, revision: doc.revision, document: { ref: { category: doc.ref.category, slug: doc.ref.slug }, frontmatter: next, body: doc.body } });
+    S.notice = { kind: 'ok', text: t(next.pinned ? 'pinnedOn' : 'pinnedOff', { title: fm.title }) };
+    await reloadSilent();
+  } catch (e) {
+    S.notice = { kind: 'err', text: String(e && e.message ? e.message : e) };
+  }
+  renderAll();
+}
+
+async function addCategory() {
+  const inp = $('#newCat');
+  const name = inp ? inp.value.trim() : '';
+  if (!name) { S.notice = { kind: 'err', text: t('errCatName') }; renderAll(); return; }
+  try {
+    await faUi({ op: 'category', expectedRoot: S.root, category: name });
+    S.notice = { kind: 'ok', text: t('categoryAdded', { name }) };
+    await reloadSilent();
+    if (allCategories().includes(name)) S.cat = name;
+  } catch (e) {
+    S.notice = { kind: 'err', text: String(e && e.message ? e.message : e) };
+  }
+  renderAll();
+}
+
+async function savePrefixAction() {
+  const inp = $('#prefixInput');
+  const raw = inp ? inp.value.trim() : '';
+  try {
+    const r = await faUi({ op: 'set-prefix', prefix: raw });
+    S.prefix = normalizePrefix(r.prefix);
+    S.notice = { kind: 'ok', text: t('prefixSaved', { prefix: S.prefix }) };
+  } catch (e) {
+    S.notice = { kind: 'err', text: String(e && e.message ? e.message : e) };
+  }
+  renderAll();
+}
+
+/* ---------------- transfer view ---------------- */
+function openTransfer() {
+  if (!S.transfer) S.transfer = { busy: false, error: '', exportText: '', exportCount: 0, importText: '', preview: null, previewBundle: null, result: null };
+  S.view = 'transfer'; S.notice = null;
+  renderAll();
+}
+
+function refStr(r) {
+  if (!r) return '';
+  if (typeof r === 'string') return r;
+  const c = r.category ?? r.ref?.category ?? '';
+  const s = r.slug ?? r.ref?.slug ?? '';
+  return c || s ? c + '/' + s : '';
+}
+
+function refList(list, label) {
+  if (!Array.isArray(list) || !list.length) return '';
+  const chips = list.slice(0, 12).map((r) => '<span class="chip">' + esc(refStr(r)) + '</span>').join('');
+  return '<div class="pv-l"><span class="pv-k">' + esc(label) + '</span>' + chips + (list.length > 12 ? '<span class="muted">+' + (list.length - 12) + '</span>' : '') + '</div>';
+}
+
+function issueList(list, label) {
+  if (!Array.isArray(list) || !list.length) return '';
+  const items = list.slice(0, 8).map((it) => {
+    if (typeof it === 'string') return '<span class="chip">' + esc(it) + '</span>';
+    const p = it.path ? it.path + ' · ' : '';
+    return '<span class="chip">' + esc(p + (it.message || it.code || 'invalid')) + '</span>';
+  }).join('');
+  return '<div class="pv-l"><span class="pv-k">' + esc(label) + '</span>' + items + (list.length > 8 ? '<span class="muted">+' + (list.length - 8) + '</span>' : '') + '</div>';
+}
+
+function previewHtml(p, busy) {
+  const conflicts = Array.isArray(p.conflicts) ? p.conflicts.map((c) => c.ref || c) : [];
+  return '<div class="pv"><div class="pv-h">' + esc(t('previewImportTitle')) + (p.bundleFormat ? ' · ' + esc(p.bundleFormat) + ' v' + esc(p.bundleVersion ?? '') : '') + '</div>'
+    + '<div class="pv-stats">'
+    + '<span class="pvs"><i>' + esc(t('pvAdd')) + '</i><b>' + (p.additions || []).length + '</b></span>'
+    + '<span class="pvs"><i>' + esc(t('pvDup')) + '</i><b>' + (p.duplicates || []).length + '</b></span>'
+    + '<span class="pvs"><i>' + esc(t('pvConflict')) + '</i><b>' + conflicts.length + '</b></span>'
+    + '<span class="pvs"><i>' + esc(t('pvInvalid')) + '</i><b>' + (p.invalid || []).length + '</b></span>'
+    + '</div>'
+    + refList(p.additions, t('pvAdd')) + refList(p.duplicates, t('pvDup')) + refList(conflicts, t('pvConflict')) + issueList(p.invalid, t('pvInvalid'))
+    + '<p class="tc-p">' + esc(t('pvSkipNote')) + '</p>'
+    + '<div class="btns"><button type="button" class="btn primary sm" data-act="confirm-import"' + (busy ? ' disabled' : '') + '>' + esc(t('confirmImport')) + '</button></div></div>';
+}
+
+function resultHtml(r) {
+  const imported = r.imported || [], skipped = r.skipped || [], overwritten = r.overwritten || [], conflicts = r.conflicts || [];
+  return '<div class="pv"><div class="pv-h">' + esc(t('importDone', { a: imported.length, s: skipped.length, o: overwritten.length, c: conflicts.length })) + '</div>'
+    + refList(imported, t('pvAdd')) + refList(skipped, t('pvDup')) + refList(overwritten, t('pvConflict')) + refList(conflicts, t('pvConflict'))
+    + '</div>';
+}
+
+function renderTransfer() {
+  const tr = S.transfer; if (!tr) return;
+  const el = $('#transfer');
+  el.innerHTML = '<div class="ed-head"><h2 class="fill-title" style="margin:0">' + esc(t('transferTitle')) + '</h2>'
+    + '<button type="button" class="btn ghost sm" data-act="close-transfer">' + esc(t('close')) + '</button></div>'
+    + (tr.error ? '<div class="box err" role="alert"><span class="bx-t">' + esc(tr.error) + '</span></div>' : '')
+    + '<div class="tcard"><div class="tc-t">' + esc(t('exportTitle')) + '</div><p class="tc-p">' + esc(t('exportDesc')) + '</p>'
+    + '<div class="btns"><button type="button" class="btn ghost sm" data-act="export"' + (tr.busy ? ' disabled' : '') + '>' + esc(t('exportBtn')) + '</button></div>'
+    + (tr.exportText ? '<div class="tc-res">' + esc(t('exportDone', { n: tr.exportCount })) + '</div>'
+      + '<textarea id="exportText" class="manual" readonly rows="6">' + esc(tr.exportText) + '</textarea>'
+      + '<div class="btns" style="margin-top:8px"><button type="button" class="btn ghost sm" data-act="copy-export">' + esc(t('copyAll')) + '</button>'
+      + '<button type="button" class="btn ghost sm" data-act="download-export">' + esc(t('download')) + '</button></div>' : '')
+    + '</div>'
+    + '<div class="tcard"><div class="tc-t">' + esc(t('importTitle')) + '</div><p class="tc-p">' + esc(t('importDesc')) + '</p>'
+    + '<textarea id="importText" class="manual" rows="5" placeholder="' + esc(t('importPh')) + '" spellcheck="false">' + esc(tr.importText) + '</textarea>'
+    + '<div class="btns" style="margin-top:8px"><button type="button" class="btn ghost sm" data-act="preview-import"' + (tr.busy ? ' disabled' : '') + '>' + esc(t('previewBtn')) + '</button></div>'
+    + (tr.preview ? previewHtml(tr.preview, tr.busy) : '')
+    + (tr.result ? resultHtml(tr.result) : '')
+    + '</div>';
+}
+
+async function actExport() {
+  const tr = S.transfer; if (!tr || tr.busy) return;
+  tr.busy = true; tr.error = ''; renderTransfer();
+  try {
+    const r = await faUi({ op: 'export' });
+    const bundle = r.bundle;
+    tr.exportText = JSON.stringify(bundle, null, 2);
+    tr.exportCount = Array.isArray(bundle?.prompts) ? bundle.prompts.length : 0;
+  } catch (e) { tr.error = String(e && e.message ? e.message : e); }
+  finally { tr.busy = false; renderTransfer(); }
+}
+
+async function actPreviewImport() {
+  const tr = S.transfer; if (!tr || tr.busy) return;
+  const ta = $('#importText');
+  const text = ta ? ta.value : tr.importText;
+  tr.importText = text;
+  tr.result = null;
+  if (!text.trim()) { tr.error = t('importEmpty'); tr.preview = null; renderTransfer(); return; }
+  let bundle;
+  try { bundle = JSON.parse(text); } catch (e) { tr.error = t('badJson', { msg: String(e && e.message ? e.message : e) }); tr.preview = null; renderTransfer(); return; }
+  tr.busy = true; tr.error = ''; renderTransfer();
+  try {
+    const r = await faUi({ op: 'preview', bundle });
+    tr.preview = r.preview; tr.previewBundle = bundle;
+  } catch (e) { tr.error = String(e && e.message ? e.message : e); tr.preview = null; }
+  finally { tr.busy = false; renderTransfer(); }
+}
+
+async function actConfirmImport() {
+  const tr = S.transfer; if (!tr || tr.busy || !tr.preview) return;
+  tr.busy = true; tr.error = ''; renderTransfer();
+  try {
+    const r = await faUi({ op: 'import', expectedRoot: S.root, bundle: tr.previewBundle, preview: tr.preview });
+    tr.result = { imported: r.imported || [], skipped: r.skipped || [], overwritten: r.overwritten || [], conflicts: r.conflicts || [] };
+    tr.preview = null; tr.previewBundle = null; tr.importText = '';
+    const ta = $('#importText'); if (ta) ta.value = '';
+    await reloadSilent();
+  } catch (e) { tr.error = String(e && e.message ? e.message : e); }
+  finally { tr.busy = false; if (S.transfer) renderAll(); }
+}
+
+function downloadExport() {
+  const tr = S.transfer; if (!tr || !tr.exportText) return;
+  try {
+    const blob = new Blob([tr.exportText], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'fa-prompts-export.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  } catch {
+    S.notice = { kind: 'err', text: t('downloadFail') }; renderAll();
+  }
+}
+
+/* ---------------- maintenance ---------------- */
+function syncHtml(sync) {
+  const parts = String(sync).split(' · ').map((s) => s.trim()).filter(Boolean);
+  if (parts.length < 2) return '<span class="mono">' + esc(sync) + '</span>';
+  const name = (v) => (v === 'claude' ? 'Claude Code' : v === 'codex' ? 'Codex' : v === 'cursor' ? 'Cursor' : v === 'skill' ? 'Skill' : v);
+  const chips = parts.map((p, i) => '<span class="chip">' + esc(i === 0 ? name(p) : p) + '</span>').join('');
+  return '<span title="' + esc(sync) + '" style="display:inline-flex;gap:5px;flex-wrap:wrap">' + chips + '</span>';
+}
+
+function issueHtml(issue) {
+  if (typeof issue === 'string') return '<div class="issue"><span class="sev">!</span><span>' + esc(issue) + '</span></div>';
+  const sev = issue.severity || 'info';
+  return '<div class="issue"><span class="sev">' + esc(sev) + '</span><span>' + (issue.path ? '<span class="ip">' + esc(issue.path) + '</span> ' : '') + esc(issue.message || issue.code || '') + '</span></div>';
+}
+
+function renderMaint() {
+  const el = $('#maint');
+  const cats = allCategories();
+  const counts = categoryCounts();
+  const issues = S.issues || [];
+  el.innerHTML = '<div class="mactions">'
+    + '<button type="button" class="btn primary sm" data-act="new">＋ ' + esc(t('newPrompt')) + '</button>'
+    + '<button type="button" class="btn ghost sm" data-act="transfer">' + esc(t('transferTitle')) + '</button>'
+    + '</div>'
+    + '<div class="sec-h">' + esc(t('categoriesTitle')) + '</div>'
+    + '<div class="catrow"><input id="newCat" class="inp" type="text" placeholder="' + esc(t('newCategoryPh')) + '" aria-label="' + esc(t('newCategoryPh')) + '">'
+    + '<button type="button" class="btn ghost sm" data-act="add-category">' + esc(t('addCategory')) + '</button></div>'
+    + '<div class="chips">' + (cats.length ? cats.map((c) => '<span class="chip">' + esc(c) + '<i>' + (counts[c] || 0) + '</i></span>').join('') : '<span class="muted">' + esc(t('noCats')) + '</span>') + '</div>'
+    + '<div class="sec-h">' + esc(t('prefixTitle')) + '</div>'
+    + '<div class="catrow"><input id="prefixInput" class="inp" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="' + esc(t('prefixPh')) + '" aria-label="' + esc(t('prefixTitle')) + '" value="' + esc(S.prefix) + '">'
+    + '<button type="button" class="btn ghost sm" data-act="save-prefix">' + esc(t('savePrefix')) + '</button></div>'
+    + '<div class="syncnote">' + esc(t('prefixHint', { prefix: S.prefix })) + '</div>'
+    + '<div class="sec-h">' + esc(t('syncTitle')) + '</div>'
+    + '<div class="syncrow">' + (S.sync ? syncHtml(S.sync) : esc(t('syncNone'))) + '</div>'
+    + '<div class="syncnote">' + esc(t('syncNote')) + '</div>'
+    + '<div class="sec-h">' + esc(t('issuesTitle')) + '</div>'
+    + (issues.length
+      ? '<div class="issues">' + issues.slice(0, 8).map(issueHtml).join('') + (issues.length > 8 ? '<div class="muted">' + esc(t('issueMore', { n: issues.length })) + '</div>' : '') + '</div>'
+      : '<div class="muted">' + esc(t('issuesNone')) + '</div>');
+}
+
+/* ---------------- master render ---------------- */
+function renderAll() {
+  const html = document.documentElement;
+  html.dataset.theme = S.theme;
+  html.dataset.scope = S.scope;
+  html.dataset.lang = S.lang;
+  html.lang = S.lang === 'zh' ? 'zh-CN' : 'en';
+  $('#app').dataset.scope = S.scope;
+  if (S.boot !== 'ready') { renderBoot(); return; }
+  $('#boot').hidden = true;
+  $('#ui').hidden = false;
+  renderHeader();
+  renderRootLine();
+  renderNotice();
+
+  const browse = $('#browse'), fill = $('#fill'), guide = $('#guide'), editor = $('#editor'), transfer = $('#transfer'), maint = $('#maint');
+  for (const el of [browse, fill, guide, editor, transfer, maint]) el.hidden = true;
+
+  const hasRoot = !!S.root;
+  if (!hasRoot) {
+    guide.hidden = false;
+    renderGuide(S.loaded ? 'no-root' : 'error');
+  } else if (S.view === 'fill' && S.fill) {
+    fill.hidden = false;
+    renderFill();
+  } else if (S.view === 'editor' && S.editor) {
+    editor.hidden = false;
+    renderEditor();
+  } else if (S.view === 'transfer' && S.transfer) {
+    transfer.hidden = false;
+    renderTransfer();
+  } else if (S.docs.length === 0 && !S.q && S.cat === 'all') {
+    guide.hidden = false;
+    renderGuide('empty');
+  } else {
+    browse.hidden = false;
+    renderBrowse();
+  }
+
+  const showMaint = S.scope === 'global' && hasRoot && S.view === 'browse';
+  maint.hidden = !showMaint;
+  if (showMaint) renderMaint();
+
+  $('#footL').textContent = S.scope === 'task' ? (S.hasDraft ? t('footTask') : t('footDraftOff')) : t('footGlobal');
+  $('#footR').textContent = t('footLocal');
+}
+
+/* ============================================================ events */
+function focusSearch() {
+  const q = $('#q');
+  if (q && S.boot === 'ready' && S.view === 'browse') q.focus();
+}
+
+function scrollActive() {
+  const el = $('#list .row.active');
+  if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ block: 'nearest' });
+}
+
+function onSearchKey(e) {
+  const docs = visibleDocs();
+  if (e.key === 'ArrowDown') {
+    if (!docs.length) return;
+    e.preventDefault();
+    S.active = (S.active + 1) % docs.length; renderList(); scrollActive();
+  } else if (e.key === 'ArrowUp') {
+    if (!docs.length) return;
+    e.preventDefault();
+    S.active = (S.active - 1 + docs.length) % docs.length; renderList(); scrollActive();
+  } else if (e.key === 'Enter') {
+    if (!docs.length) return;
+    e.preventDefault();
+    const d = docs[S.active] || docs[0];
+    if (d) openFill(d);
+  } else if (e.key === 'Escape') {
+    if (S.q) {
+      e.preventDefault(); e.stopPropagation();
+      S.q = ''; e.target.value = ''; S.active = 0; renderList();
+    }
+  }
+}
+
+function onClick(e) {
+  const el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!el || el.disabled) return;
+  const act = el.getAttribute('data-act');
+  switch (act) {
+    case 'retry-boot': connectAndLoad(); break;
+    case 'lang': S.lang = S.lang === 'zh' ? 'en' : 'zh'; S.langManual = true; renderAll(); break;
+    case 'pick': reload('pick'); break;
+    case 'refresh': reload('refresh'); break;
+    case 'pill': S.cat = el.getAttribute('data-cat') || 'all'; S.active = 0; renderPills(); renderList(); break;
+    case 'open': {
+      const key = el.getAttribute('data-key');
+      const d = visibleDocs().find((x) => docKey(x) === key);
+      if (d) openFill(d);
+      break;
+    }
+    case 'pin': e.stopPropagation(); togglePin(el.getAttribute('data-key')); break;
+    case 'clear-q': S.q = ''; { const q = $('#q'); if (q) { q.value = ''; q.focus(); } } S.active = 0; renderList(); break;
+    case 'clear-filters': S.q = ''; S.cat = 'all'; { const q = $('#q'); if (q) q.value = ''; } S.active = 0; renderPills(); renderList(); break;
+    case 'back': backToBrowse(); break;
+    case 'copy': actCopy(); break;
+    case 'append': actAppend(); break;
+    case 'replace': actReplace(); break;
+    case 'confirm-replace': actConfirmReplace(); break;
+    case 'cancel-replace': if (S.fill) { S.fill.stage = 'form'; S.fill.snap = null; renderFill(); } break;
+    case 'new': openEditor('create', null); break;
+    case 'edit': {
+      const d = S.docs.find((x) => docKey(x) === el.getAttribute('data-key'));
+      if (d) openEditor('edit', d);
+      break;
+    }
+    case 'cancel-edit': S.editor = null; S.view = 'browse'; renderAll(); focusSearch(); break;
+    case 'delete': if (S.editor) { S.editor.values = readEditorDom(); S.editor.confirmDelete = true; renderEditor(); } break;
+    case 'cancel-delete': if (S.editor) { S.editor.confirmDelete = false; renderEditor(); } break;
+    case 'confirm-delete': deleteEditor(); break;
+    case 'reload-editor': reloadEditor(); break;
+    case 'transfer': openTransfer(); break;
+    case 'close-transfer': S.transfer = null; S.view = 'browse'; renderAll(); focusSearch(); break;
+    case 'export': actExport(); break;
+    case 'copy-export': {
+      if (S.transfer) copyText(S.transfer.exportText).then((ok) => { S.notice = { kind: ok ? 'ok' : 'err', text: ok ? t('copied') : t('copyFail') }; renderAll(); });
+      break;
+    }
+    case 'download-export': downloadExport(); break;
+    case 'preview-import': actPreviewImport(); break;
+    case 'confirm-import': actConfirmImport(); break;
+    case 'add-category': addCategory(); break;
+    case 'save-prefix': savePrefixAction(); break;
+    default: break;
+  }
+}
+
+function onInput(e) {
+  const tgt = e.target;
+  if (!tgt) return;
+  if (tgt.id === 'q') {
+    S.q = tgt.value; S.active = 0;
+    const qc = $('#qClear'); if (qc) qc.hidden = !S.q;
+    renderList();
+  } else if (tgt.dataset && tgt.dataset.var !== undefined && S.fill && S.view === 'fill') {
+    S.fill.values[tgt.dataset.var] = tgt.value;
+    if (S.fill.msg) { S.fill.msg = null; const m = $('#fillMsg'); if (m) m.remove(); }
+    try { tgt.style.height = 'auto'; tgt.style.height = Math.min(tgt.scrollHeight || 36, 160) + 'px'; } catch { /* ignore */ }
+    updateFillDerived();
+  } else if (tgt.id === 'edBody' && S.editor) {
+    const v = $('#edVars'); if (v) v.innerHTML = edVarsHtml(tgt.value, S.editor.specs);
+  } else if (tgt.id === 'importText' && S.transfer) {
+    S.transfer.importText = tgt.value;
+  }
+}
+
+function onSubmit(e) {
+  if (e.target && e.target.id === 'edForm') { e.preventDefault(); saveEditor(); }
+}
+
+function onKeydown(e) {
+  if (e.key === 'Escape') {
+    if (S.boot !== 'ready') return;
+    if (S.view === 'fill') {
+      e.preventDefault(); e.stopPropagation();
+      if (S.fill && S.fill.stage === 'confirmReplace') { S.fill.stage = 'form'; S.fill.snap = null; renderFill(); }
+      else backToBrowse();
+      return;
+    }
+    if (S.view === 'editor') { e.preventDefault(); e.stopPropagation(); S.editor = null; S.view = 'browse'; renderAll(); focusSearch(); return; }
+    if (S.view === 'transfer') { e.preventDefault(); e.stopPropagation(); S.transfer = null; S.view = 'browse'; renderAll(); focusSearch(); return; }
+    if (S.q) { const q = $('#q'); if (q) { S.q = ''; q.value = ''; S.active = 0; renderList(); } }
+    return;
+  }
+  const tgt = e.target;
+  if (tgt && tgt.classList && tgt.classList.contains('row') && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault(); tgt.click();
+  }
+}
+
+function bindEvents() {
+  const root = $('#app');
+  root.addEventListener('click', onClick);
+  root.addEventListener('input', onInput);
+  root.addEventListener('submit', onSubmit);
+  document.addEventListener('keydown', onKeydown);
+  const q = $('#q');
+  if (q) q.addEventListener('keydown', onSearchKey);
+}
+
+/* ============================================================ start */
+bindEvents();
+connectAndLoad();
+</script>
+</body>
+</html>

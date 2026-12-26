@@ -1,0 +1,33 @@
+{
+  "name": "FA 提示词仓",
+  "description": "在本机 Markdown 提示词仓里按前缀、拼音首字母或关键词查找提示词，填好变量后放入可编辑草稿。",
+  "whenToUse": "用户想复用 FA 提示词仓里已保存的提示词，或明确指定一段原文要收录为可复用提示词时。",
+  "tools": {
+    "fa_capture": {
+      "description": "仅预览用户明确指定的原文，不改写、不读取历史。用户点击确认后才在所选目录新建 Markdown 文件，不覆盖已有文件。",
+      "parameters": {
+        "/properties/title": {
+          "description": "简短标题"
+        },
+        "/properties/category": {
+          "description": "单层分类名，不含路径分隔符"
+        },
+        "/properties/slug": {
+          "description": "不含扩展名和路径分隔符的文件短名"
+        },
+        "/properties/body": {
+          "description": "只填写用户明确指定的片段，保持原文"
+        }
+      }
+    },
+    "fa_ui": {
+      "description": "管理所选目录中的提示词、分类与补全前缀，支持预览导入及确认删除。"
+    },
+    "fa_confirm": {
+      "description": "确认新建或取消本次收录。"
+    },
+    "fa_complete": {
+      "description": "按配置的前缀检索可直接插入的提示词，支持分类、关键词与拼音首字母；带默认值的模板会先经 Core 展开为最终文本，缺少必填值或超长正文不进入列表。"
+    }
+  }
+}

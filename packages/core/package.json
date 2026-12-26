@@ -1,0 +1,19 @@
+{
+  "name": "@fa-prompts/core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FA 提示词仓核心：纯 Node ESM Markdown 分类仓读写、校验、检索、导入导出与变量渲染",
+  "main": "./src/index.mjs",
+  "types": "./src/types.ts",
+  "exports": {
+    ".": {
+      "types": "./src/types.ts",
+      "import": "./src/index.mjs",
+      "default": "./src/index.mjs"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

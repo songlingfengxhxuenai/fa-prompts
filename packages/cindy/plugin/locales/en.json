@@ -1,0 +1,33 @@
+{
+  "name": "FA Prompts",
+  "description": "Find local Markdown prompts by prefix, pinyin initials or keyword, fill variables with defaults, and place the text into an editable draft without sending.",
+  "whenToUse": "When the user wants to reuse a saved prompt from their local FA collection, or explicitly asks to save a specific excerpt to it.",
+  "tools": {
+    "fa_capture": {
+      "description": "Preview a user-selected excerpt without rewriting or reading history. Only a user confirmation creates a new Markdown file in the selected folder. Existing files are kept.",
+      "parameters": {
+        "/properties/title": {
+          "description": "Short descriptive title"
+        },
+        "/properties/category": {
+          "description": "Single folder name, no path separators"
+        },
+        "/properties/slug": {
+          "description": "Filename stem without extension or path separators"
+        },
+        "/properties/body": {
+          "description": "Only text explicitly selected by the user, exactly as supplied"
+        }
+      }
+    },
+    "fa_ui": {
+      "description": "Manage prompts, categories and the completion prefix in the selected folder, including import preview and confirmed deletion."
+    },
+    "fa_confirm": {
+      "description": "Confirm creation or cancel this capture preview."
+    },
+    "fa_complete": {
+      "description": "Look up prompts ready for direct insertion using the configured prefix, category filter, keywords and pinyin initials. Templates with defaults are rendered through Core before insertion; prompts still missing required values and oversized bodies are skipped."
+    }
+  }
+}
