@@ -15,6 +15,8 @@ const approved = [
   'design', 'docs', 'examples', 'packages', 'scripts', 'tests', 'package.json', 'tsconfig.json'
 ];
 function stage(name) {
+  if (/^packages\/native-studio\/(?:app\/)?(?:\.nsh|dist)$/.test(name)) return;
+  const native = /^packages\/native-studio\/app\/(?:(?:App|App\.test|Flow\.test|Reader\.test)\.tsx|(?:copyIcon|file|find|folder|info|lake|pen|sidebar|tune)(?:Day|Night)\.svg|(?:name|mark)(?:Light|Dark)\.svg)$/.test(name);
   const file = path.join(root, name);
   const stat = lstatSync(file);
   if (stat.isSymbolicLink()) throw Error('Linked path: ' + name);
@@ -23,12 +25,12 @@ function stage(name) {
     return;
   }
   if (name.endsWith('.cindy')) return;
-  if (!stat.isFile() || !/(?:\.(?:ts|js|cjs|mjs|css|html|md|json|yml|yaml|png|webp|gitignore)|^LICENSE)$/.test(name)) {
+  if (!stat.isFile() || !native && !/(?:\.(?:ts|js|cjs|mjs|css|html|md|json|yml|yaml|png|webp|gitignore)|^LICENSE)$/.test(name)) {
     throw Error('Unexpected source file: ' + name);
   }
   const bytes = readFileSync(file);
   if (/\.(png|webp)$/.test(name)) {
-    if (!/^(design\/icons\/(fa-icon-a-frost-night-(256|512)\.png|fa\.webp)|packages\/studio\/public\/icon\.png|packages\/cindy\/plugin\/assets\/icon\.webp|docs\/studio-(dark|light)\.png)$/.test(name)) {
+    if (!/^(design\/icons\/(fa-icon-a-frost-night-(256|512)\.png|fa\.webp)|packages\/studio\/public\/icon\.png|packages\/cindy\/plugin\/assets\/icon\.webp|packages\/native-studio\/app\/fa\.png|docs\/native\/(?:studio-light|studio-dark|quick-light|quick-dark|short|narrow)\.png|docs\/studio-(dark|light)\.png)$/.test(name)) {
       throw Error('Unreviewed image: ' + name);
     }
   } else if (/(?:[a-z]:[\\/](?:users|dream)[\\/]|\/(?:home|Users)\/[\w.-]+\/|bot_\d{10,}|ghp_[\w]{30,}|sk-[\w-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)/i.test(bytes.toString())) {

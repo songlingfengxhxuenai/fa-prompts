@@ -1,0 +1,23 @@
+import { test, open, expect } from "nsh/test"
+test("directory, favorites and session editing", async () => {
+  const app = await open("./App.tsx", { width: 1100, height: 720 })
+  await app.press("id:directory")
+  await app.keyboard.press("ctrl+f")
+  await app.press("id:favorites")
+  await app.press("id:star")
+  expect(app.texts()).toContain("写作    ›    02-edit")
+  await app.press("id:edit")
+  await app.type("editor", "本次修改")
+  await app.keyboard.press("escape")
+  await app.press("id:copy")
+  expect(app.clipboard()?.includes("本次修改")).toBe(true)
+})
+test("narrow properties and variable-free prompt", async () => {
+  const app = await open("./App.tsx", { width: 720, height: 458 })
+  await app.press("id:properties")
+  expect(app.texts().some((t) => t.includes("字数"))).toBe(true)
+  await app.keyboard.press("ctrl+f")
+  await app.type("search", "bbsm")
+  await app.keyboard.press("enter")
+  expect(app.clipboard()).toBe("从提交记录提取用户能感知的变化，单独列出升级注意事项。")
+})

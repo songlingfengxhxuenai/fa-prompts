@@ -1,0 +1,27 @@
+import { test, open, expect } from "nsh/test"
+test("lookup and copy", async () => {
+  const app = await open("./App.tsx", { width: 1100, height: 720 })
+  await app.compose("search", "zhong")
+  expect(app.texts()).toContain("输入中")
+  await app.compose("search", "")
+  await app.keyboard.press("down")
+  expect(app.texts()).toContain("写作    ›    02-edit")
+  await app.keyboard.press("up")
+  expect(app.texts()).toContain("写作    ›    01-trip")
+  await app.type("search", "lxsj")
+  await app.type("field0", "上海")
+  await app.type("field1", "黄昏")
+  await app.keyboard.press("enter")
+  expect(app.clipboard()?.split("\n")[0]).toBe(
+    "以上海为背景，写一段关于黄昏的旅行手记。从一种声音写起，结尾留一个近景。",
+  )
+  await app.keyboard.press("escape")
+  await app.type("search", "中文")
+  expect(app.texts()).toContain("中文润色")
+  await app.keyboard.press("down")
+  await app.keyboard.press("enter")
+  expect(app.texts()).toContain("请填写读者")
+  await app.keyboard.press("escape")
+  await app.type("search", "xyz777")
+  expect(app.texts()).toContain("没有匹配的提示词")
+})
