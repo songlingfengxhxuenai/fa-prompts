@@ -6,6 +6,22 @@ Write a prompt once. Find it by keyword, pinyin initials or `/fa` in your agent,
 
 Plain files. No account, no cloud, no network. Node.js 20, 22 or 24. Zero runtime dependencies.
 
+## Windows native reader
+
+![FA Prompt Studio on Windows with the travel writing example and two fields](docs/native/studio-light.png)
+
+Try the 16 bundled Chinese prompts in the Windows desktop app. Search for `lxsj`, change the city and theme, then press Enter to copy the full text. F2 switches themes. F3 opens a compact search window and keeps your answers.
+
+Use a source checkout with Node.js 20, 22 or 24 and [Native Shell 0.11.1](https://github.com/longbridge/nsh/releases/tag/v0.11.1). Run from the repository root.
+
+```powershell
+node packages/native-studio/run.mjs start
+```
+
+Edits, stars and answers last until you close the app. For persistent Markdown files, use `fa ui` or the CLI. See the [native guide and screenshots](docs/native-studio.md) for build and test commands, keyboard controls and Windows IME limitations. [Browse the native source](packages/native-studio).
+
+## Web Studio
+
 ![FA Prompts Studio, dark theme](docs/studio-dark.png)
 
 *FA Studio (`fa ui`), dark theme.*

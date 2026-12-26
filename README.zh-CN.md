@@ -6,6 +6,22 @@
 
 只有纯文本文件。不要账号，不上云，不联网。支持 Node.js 20、22、24，零运行时依赖。
 
+## Windows 原生阅读页
+
+![Windows 原生工作室中打开的旅行手记，底栏可填写地点和主题](docs/native/studio-light.png)
+
+原生工作室内置 16 条中文示例。搜 `lxsj` 打开「旅行手记」，改掉地点和主题，按 Enter 就能复制全文。F2 切换深浅色，F3 切换到快捷窗，已经填好的内容会保留。
+
+准备好 Node.js 20、22 或 24和 [Native Shell 0.11.1](https://github.com/longbridge/nsh/releases/tag/v0.11.1)，在源码仓库根目录运行以下命令。
+
+```powershell
+node packages/native-studio/run.mjs start
+```
+
+关闭窗口后，本次编辑、收藏和填空都会清空。要管理持久保存的 Markdown 提示词库，请使用 `fa ui` 或 CLI。查看[原生使用指南与实拍](docs/native-studio.md)了解构建、测试、快捷键和输入法限制，也可直接查看[原生源码](packages/native-studio)。
+
+## 浏览器工作室
+
 ![FA Studio 深色主题](docs/studio-dark.png)
 
 *FA Studio（`fa ui`），深色主题。*
